@@ -8,7 +8,7 @@ import numpy as np
 import imageio_ffmpeg
 from faster_whisper import WhisperModel
 
-audio_path = "public/NarasiMotionGrafisFix.mp3"
+audio_path = "public/NarasiMotionGrafisPastiOke.mp3"
 ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
 cmd = [ffmpeg_exe, "-nostdin", "-threads", "0", "-i", audio_path, "-f", "s16le", "-ac", "1", "-acodec", "pcm_s16le", "-ar", "16000", "-"]
 out = subprocess.run(cmd, capture_output=True, check=True).stdout
@@ -72,5 +72,5 @@ root_kode = re.sub(r"durationInFrames=\{-?\d+\}", f"durationInFrames={{{f_end}}}
 with open("src/Root.tsx", "w", encoding="utf-8") as f:
     f.write(root_kode)
 
-print("SUKSES: Semua 6 scene & durasi video sudah dikunci pas ke NarasiMotionGrafisRevisi.mp3!")
+print("SUKSES: Semua 6 scene & durasi video sudah dikunci pas ke NarasiMotionGrafisPastiOke.mp3!")
 

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -29,7 +29,7 @@ const BackgroundTransDepok: React.FC = () => {
         style={{
           width: '100%',
           height: '100%',
-          objectFit: 'contain',
+          objectFit: 'cover',
           objectPosition: 'center',
           transform: 'scale(1.06)',
         }}
@@ -61,9 +61,13 @@ const BackgroundTransDepok: React.FC = () => {
 const KarakterGitaCenter: React.FC<{
   ukuran?: number;
   bawah?: number;
-}> = ({ ukuran = 450, bawah = -30 }) => {
+  hideOnLandscape?: boolean;
+}> = ({ ukuran = 450, bawah = -30, hideOnLandscape = false }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
+
+  if (isLandscape && hideOnLandscape) return null;
 
   const pop = spring({
     frame,
@@ -71,14 +75,15 @@ const KarakterGitaCenter: React.FC<{
     config: { damping: 14, stiffness: 135, mass: 0.9 },
   });
 
+  const gitaWidth = isLandscape ? Math.round(ukuran * 1.25) : ukuran;
+
   return (
     <div
       style={{
         position: 'absolute',
-        bottom: bawah,
-        left: '50%',
-        marginLeft: -ukuran / 2,
-        width: ukuran,
+        bottom: isLandscape ? -20 : bawah,
+        ...(isLandscape ? { right: '2.2%' } : { left: '50%', marginLeft: -gitaWidth / 2 }),
+        width: gitaWidth,
         transformOrigin: 'bottom center',
         transform: `translateY(${(1 - pop) * 150}px) scale(${0.86 + 0.14 * pop})`,
         opacity: Math.min(1, pop * 1.4),
@@ -168,7 +173,7 @@ const Scene1TarifBaru: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: '88px 44px 510px 44px',
+        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -225,7 +230,7 @@ const Scene1TarifBaru: React.FC = () => {
                 fontSize: 44,
               }}
             >
-              🚌
+              {'\u{1F4AC}'}
             </div>
             <div>
               <div style={{ fontSize: 22, fontWeight: 800, color: PALETTE.slate }}>
@@ -278,7 +283,7 @@ const Scene1TarifBaru: React.FC = () => {
                 fontSize: 44,
               }}
             >
-              ⭐
+              {'\u{2B50}'}
             </div>
             <div>
               <div style={{ fontSize: 22, fontWeight: 800, color: PALETTE.yellow }}>
@@ -316,16 +321,16 @@ const Scene2PenerimaManfaat: React.FC = () => {
 
   const titlePop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
   const kategoriList = [
-    { judul: 'DIFABEL', gol: 'GOLONGAN 2', ikon: '♿', delay: 35 },
-    { judul: 'LANSIA', gol: 'GOLONGAN 1', ikon: '👴', delay: 55 },
-    { judul: 'PELAJAR', gol: 'GOLONGAN 3', ikon: '🎓', delay: 75 },
+    { judul: 'DIFABEL', gol: 'GOLONGAN 2', ikon: '\u{267F}', delay: 35 },
+    { judul: 'LANSIA', gol: 'GOLONGAN 1', ikon: '\u{1F474}', delay: 55 },
+    { judul: 'PELAJAR', gol: 'GOLONGAN 3', ikon: '\u{1F393}', delay: 75 },
   ];
 
   return (
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: '85px 44px 510px 44px',
+        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -424,21 +429,22 @@ const Scene2PenerimaManfaat: React.FC = () => {
 };
 const Scene3LinkBarcodeDokumen: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   const browserPop = spring({ frame, fps, config: { damping: 15 } });
   const docBoxPop = spring({ frame: frame - 140, fps, config: { damping: 15 } });
   const dokumen = [
     { nama: 'KTP / Identitas', ket: 'Asli & Masih Berlaku', ikon: '🪪', delay: 160 },
-    { nama: 'Nomor Telepon', ket: 'Aktif WhatsApp', ikon: '📱', delay: 190 },
-    { nama: 'Kartu Uang Elektronik', ket: 'e-Money / Flazz / TapCash / Brizzi', ikon: '💳', delay: 220 },
+    { nama: 'Nomor Telepon', ket: 'Aktif WhatsApp', ikon: '🪪', delay: 190 },
+    { nama: 'Kartu Uang Elektronik', ket: 'e-Money / Flazz / TapCash / Brizzi', ikon: '🪪', delay: 220 },
   ];
 
   return (
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: '85px 44px 510px 44px',
+        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -462,7 +468,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
         <div
           style={{
             backgroundColor: PALETTE.navy,
-            padding: '16px 26px',
+            padding: '10px 20px',
             display: 'flex',
             alignItems: 'center',
             gap: 10,
@@ -483,13 +489,13 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
               flex: 1,
             }}
           >
-            🔒 daftar.karcisku.id
+            🌐 daftar.karcisku.id
           </div>
         </div>
 
         <div
           style={{
-            padding: '26px 30px',
+            padding: '14px 22px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -497,7 +503,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
           }}
         >
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 32, fontWeight: 900, color: PALETTE.navy, marginBottom: 14 }}>
+            <div style={{ fontSize: 25, fontWeight: 900, color: PALETTE.navy, marginBottom: 14 }}>
               1. Buka Link atau Scan Barcode:
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
@@ -527,19 +533,19 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
 
           <div
             style={{
-              width: 210,
+              width: 124,
               flexShrink: 0,
               backgroundColor: PALETTE.yellow,
               border: `3px solid ${PALETTE.navy}`,
               borderRadius: 20,
-              padding: '10px',
+              padding: '6px',
               textAlign: 'center',
             }}
           >
             <div
               style={{
                 width: '100%',
-                height: 186,
+                height: 94,
                 backgroundColor: PALETTE.white,
                 borderRadius: 12,
                 overflow: 'hidden',
@@ -550,10 +556,15 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
             >
               <Img
                 src={staticFile('QrCodeFinal.png')}
-                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'contain',
+                  translate: '1.6px 0px'
+                }}
               />
             </div>
-            <div style={{ fontSize: 18, fontWeight: 900, color: PALETTE.navy, marginTop: 6 }}>
+            <div style={{ fontSize: 13, fontWeight: 900, color: PALETTE.navy, marginTop: 4 }}>
               SCAN DI SINI
             </div>
           </div>
@@ -573,7 +584,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
           zIndex: 20,
         }}
       >
-        <div style={{ fontSize: 34, fontWeight: 900, color: PALETTE.navy, marginBottom: 18 }}>
+        <div style={{ fontSize: 28, fontWeight: 900, color: PALETTE.navy, marginBottom: 10 }}>
           2. Siapkan <Stabilo delay={145}>Dokumen Utama</Stabilo>:
         </div>
 
@@ -602,10 +613,10 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
                   <div style={{ fontSize: 42, flexShrink: 0 }}>{doc.ikon}</div>
                   <div>
-                    <div style={{ fontSize: 32, fontWeight: 900, color: PALETTE.navy }}>
+                    <div style={{ fontSize: 25, fontWeight: 900, color: PALETTE.navy }}>
                       {doc.nama}
                     </div>
-                    <div style={{ fontSize: 24, color: PALETTE.slate, fontWeight: 600 }}>
+                    <div style={{ fontSize: 19, color: PALETTE.slate, fontWeight: 600 }}>
                       {doc.ket}
                     </div>
                   </div>
@@ -628,8 +639,53 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
         </div>
       </div>
 
+      {isLandscape && (
+        <>
+          <div
+            style={{
+              width: '100%',
+              backgroundColor: PALETTE.white,
+              borderRadius: 28,
+              border: `4px solid ${PALETTE.navy}`,
+              padding: '18px 24px',
+              boxShadow: '0 10px 0 #0F294A',
+              zIndex: 20,
+              display: 'flex',
+              justifyContent: 'space-around',
+              alignItems: 'center',
+              gap: 18,
+            }}
+          >
+            {[
+              { label: 'Appstore', img: 'QRAppstoreTransdepok.jpg' },
+              { label: 'Playstore', img: 'QRPlaystoreTransdepok.jpg' },
+            ].map((store) => (
+              <div key={store.label} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div style={{ width: 112, height: 165, borderRadius: 16, border: `3px solid ${PALETTE.border}`, padding: 8, backgroundColor: PALETTE.white }}>
+                  <Img src={staticFile(store.img)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                </div>
+                <div style={{ fontSize: 26, fontWeight: 900, color: PALETTE.navy }}>✅ {store.label}</div>
+              </div>
+            ))}
+          </div>
+          <Img
+            src={staticFile('MockupAplikasiTransdepok.png')}
+            style={{
+              position: 'absolute',
+              right: '4%',
+              bottom: '6%',
+              height: '82%',
+              width: 'auto',
+              objectFit: 'contain',
+              zIndex: 20,
+              filter: 'drop-shadow(0 18px 34px rgba(15, 41, 74, 0.25))',
+            }}
+          />
+        </>
+      )}
+
       <BackgroundTransDepok />
-      <KarakterGitaCenter ukuran={450} bawah={-30} />
+      <KarakterGitaCenter ukuran={450} bawah={-30} hideOnLandscape={true} />
     </AbsoluteFill>
   );
 };
@@ -640,21 +696,21 @@ const Scene4SyaratKategori: React.FC = () => {
 
   const blok = [
     {
-      judul: '♿ KATEGORI DIFABEL',
+      judul: '\u{267F} KATEGORI DIFABEL',
       syarat1: 'Tanpa batas usia • Wajib melampirkan:',
-      highlight: 'Surat Disabilitas dari RT / RW',
+      highlight: 'KPD / Surat dari Puskesmas atau Rumah Sakit',
       delay: 5,
       hlDelay: 55,
     },
     {
-      judul: '👴 KATEGORI LANSIA',
+      judul: '\u{1F474} KATEGORI LANSIA',
       syarat1: 'Syarat usia penerima manfaat:',
       highlight: 'Usia Minimal 60 Tahun',
       delay: 165,
       hlDelay: 205,
     },
     {
-      judul: '🎓 KATEGORI PELAJAR',
+      judul: '\u{1F393} KATEGORI PELAJAR',
       syarat1: 'Usia 7 – 18 Tahun • Wajib melampirkan:',
       highlight: 'Nomor Induk Siswa Nasional (NISN)',
       delay: 270,
@@ -666,7 +722,7 @@ const Scene4SyaratKategori: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: '85px 44px 510px 44px',
+        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -734,7 +790,7 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: '85px 44px 510px 44px',
+        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -799,14 +855,14 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
                 border: '2px solid #CBD5E1',
               }}
             >
-              ✓ {field}
+              {'\u{2705}'} {field}
             </div>
           ))}
         </div>
 
         <div
           style={{
-            backgroundColor: frame > 140 ? '#16A34A' : PALETTE.navy,
+            backgroundColor: frame > 230 ? '#16A34A' : PALETTE.navy,
             color: PALETTE.white,
             textAlign: 'center',
             padding: '18px',
@@ -815,7 +871,7 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
             fontWeight: 900,
           }}
         >
-          {frame > 140 ? '✅ DATA BERHASIL DIKIRIM!' : 'KLIK KIRIM'}
+          {frame > 230 ? '\u{2705} DATA BERHASIL DIKIRIM!' : 'KLIK KIRIM'}
         </div>
       </div>
 
@@ -840,7 +896,7 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
               🔍 Cek Status Registrasi Kartu
             </div>
           </div>
-          <span style={{ fontSize: 42 }}>📋</span>
+          <span style={{ fontSize: 42 }}>{'\u{1F4AC}'}</span>
         </div>
 
         <div
@@ -862,10 +918,10 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
               KESULITAN? HUBUNGI CS
             </div>
             <div style={{ fontSize: 38, fontWeight: 900, letterSpacing: 1, marginTop: 2 }}>
-              💬 0812-8228-4902
+              {'\u{1F4DE}'} 0812-8228-4902
             </div>
           </div>
-          <span style={{ fontSize: 42 }}>📞</span>
+          <span style={{ fontSize: 42 }}>{'\u{1F4AC}'}</span>
         </div>
       </div>
 
@@ -885,7 +941,7 @@ const Scene6Closing: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.navy,
-        padding: '90px 44px 510px 44px',
+        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -925,7 +981,7 @@ const Scene6Closing: React.FC = () => {
             fontSize: 64,
             lineHeight: 1.15,
             fontWeight: 900,
-            color: PALETTE.white,
+            color: '#FFFFFF',
             marginBottom: 30,
           }}
         >
@@ -990,7 +1046,7 @@ const Scene6Closing: React.FC = () => {
                 style={{
                   width: '100%',
                   height: '100%',
-                  objectFit: 'contain',
+                  objectFit: 'cover',
                   translate: '3px 3px'
                 }}
               />
@@ -1010,7 +1066,7 @@ const Scene6Closing: React.FC = () => {
 export const TransDepokShort: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
-      <Audio src={staticFile('NarasiMotionGrafisFix.mp3')} />
+      <Audio src={staticFile('NarasiMotionGrafisPastiOke.mp3')} />
 
       <Sequence from={0} durationInFrames={511}>
         <Scene1TarifBaru />
@@ -1028,16 +1084,17 @@ export const TransDepokShort: React.FC = () => {
         <Scene4SyaratKategori />
       </Sequence>
 
-      <Sequence from={1696} durationInFrames={498}>
+      <Sequence from={1696} durationInFrames={648}>
         <Scene5CaraDaftarDanCS />
       </Sequence>
 
-      <Sequence from={2194} durationInFrames={220}>
+      <Sequence from={2344} durationInFrames={250}>
         <Scene6Closing />
       </Sequence>
     </AbsoluteFill>
   );
 };
+
 
 
 

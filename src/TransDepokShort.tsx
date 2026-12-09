@@ -9,6 +9,19 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
+import {
+  Accessibility,
+  CheckCircle2,
+  CreditCard,
+  GraduationCap,
+  HelpCircle,
+  MessageCircle,
+  MessageSquare,
+  Phone,
+  Search,
+  Star,
+  User,
+} from 'lucide-react';
 
 const PALETTE = {
   bg: '#F8FAFC',
@@ -62,7 +75,8 @@ const KarakterGitaCenter: React.FC<{
   ukuran?: number;
   bawah?: number;
   hideOnLandscape?: boolean;
-}> = ({ ukuran = 450, bawah = -30, hideOnLandscape = false }) => {
+  karakter?: 'gita' | 'hubi' | 'duet';
+}> = ({ ukuran = 450, bawah = -30, hideOnLandscape = false, karakter = 'gita' }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const isLandscape = width > height;
@@ -92,10 +106,17 @@ const KarakterGitaCenter: React.FC<{
         filter: 'drop-shadow(0 14px 26px rgba(15, 41, 74, 0.22))',
       }}
     >
-      <Img
-        src={staticFile('gita.png')}
-        style={{ width: '100%', height: 'auto', display: 'block' }}
-      />
+      {karakter === 'duet' ? (
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', width: '115%', marginLeft: '-7.5%' }}>
+          <Img src={staticFile('gita.png')} style={{ width: '52%', height: 'auto', display: 'block', marginRight: '-6%' }} />
+          <Img src={staticFile('hubi.png')} style={{ width: '52%', height: 'auto', display: 'block' }} />
+        </div>
+      ) : (
+        <Img
+          src={staticFile(karakter === 'hubi' ? 'hubi.png' : 'gita.png')}
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+        />
+      )}
     </div>
   );
 };
@@ -181,7 +202,17 @@ const Scene1TarifBaru: React.FC = () => {
         fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
       }}
     >
-      <div style={{ transform: `translateY(${(1 - titlePop) * 30}px)`, opacity: titlePop, zIndex: 20 }}>
+      <div
+          style={{
+            fontSize: 19,
+            fontWeight: 600,
+            color: '#475569',
+            marginBottom: 8,
+          }}
+        >
+          Berdasarkan PMK No. 79 Tahun 2026 &amp; PM No. 44 Tahun 2023
+        </div>
+        <div style={{ transform: `translateY(${(1 - titlePop) * 30}px)`, opacity: titlePop, zIndex: 20 }}>
         <HeaderBadge label="DISHUB KOTA DEPOK • INFO TARIF" />
         <h1
           style={{
@@ -193,15 +224,24 @@ const Scene1TarifBaru: React.FC = () => {
             marginBottom: 14,
           }}
         >
-          Mulai <Stabilo delay={25}>1 Januari 2027</Stabilo>,<br />
-          Layanan TransDepok Resmi Bertarif!
+          Mulai <Stabilo delay={25}>17 Desember 2026</Stabilo>,<br />
+          Layanan Teman Bus TransDepok Koridor 2 Resmi Bertarif!
         </h1>
+        <div
+          style={{
+            fontSize: 19,
+            fontWeight: 600,
+            color: '#475569',
+            marginBottom: 8,
+          }}
+        >
+          Berdasarkan PMK No. 79 Tahun 2026 &amp; PM No. 44 Tahun 2023
+        </div>
         <p style={{ fontSize: 31, color: PALETTE.slate, lineHeight: 1.35, fontWeight: 700 }}>
           Tersedia 2 Kategori Tarif Perjalanan:
         </p>
       </div>
 
-      {/* Kartu Tarif Umum Rp 6.000 & Tarif Khusus Rp 4.000 */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22, width: '100%', zIndex: 20 }}>
         <div
           style={{
@@ -227,10 +267,9 @@ const Scene1TarifBaru: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: 44,
               }}
             >
-              {'\u{1F4AC}'}
+              <MessageCircle size={44} color={PALETTE.navy} />
             </div>
             <div>
               <div style={{ fontSize: 22, fontWeight: 800, color: PALETTE.slate }}>
@@ -280,10 +319,9 @@ const Scene1TarifBaru: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: 44,
               }}
             >
-              {'\u{2B50}'}
+              <Star size={44} color={PALETTE.navy} fill={PALETTE.navy} />
             </div>
             <div>
               <div style={{ fontSize: 22, fontWeight: 800, color: PALETTE.yellow }}>
@@ -304,7 +342,7 @@ const Scene1TarifBaru: React.FC = () => {
               borderRadius: 18,
             }}
           >
-            Rp 4.000
+            Rp 2.000
           </div>
         </div>
       </div>
@@ -321,9 +359,9 @@ const Scene2PenerimaManfaat: React.FC = () => {
 
   const titlePop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
   const kategoriList = [
-    { judul: 'DIFABEL', gol: 'GOLONGAN 2', ikon: '\u{267F}', delay: 35 },
-    { judul: 'LANSIA', gol: 'GOLONGAN 1', ikon: '\u{1F474}', delay: 55 },
-    { judul: 'PELAJAR', gol: 'GOLONGAN 3', ikon: '\u{1F393}', delay: 75 },
+    { judul: 'DIFABEL', gol: 'GOLONGAN 1', icon: <Accessibility size={46} color={PALETTE.navy} />, delay: 35 },
+    { judul: 'LANSIA', gol: 'GOLONGAN 2', icon: <User size={46} color={PALETTE.navy} />, delay: 55 },
+    { judul: 'PELAJAR / MAHASISWA', gol: 'GOLONGAN 3', icon: <GraduationCap size={46} color={PALETTE.navy} />, delay: 75 },
   ];
 
   return (
@@ -339,7 +377,7 @@ const Scene2PenerimaManfaat: React.FC = () => {
       }}
     >
       <div style={{ transform: `translateY(${(1 - titlePop) * 30}px)`, opacity: titlePop, zIndex: 20 }}>
-        <HeaderBadge label="PENERIMA MANFAAT TARIF RP 4.000" />
+        <HeaderBadge label="PENERIMA MANFAAT TARIF RP 2.000" />
         <h1
           style={{
             fontSize: 62,
@@ -353,7 +391,7 @@ const Scene2PenerimaManfaat: React.FC = () => {
           Berlaku untuk <Stabilo delay={12}>3 Kategori</Stabilo> Penumpang:
         </h1>
         <p style={{ fontSize: 31, color: PALETTE.slate, lineHeight: 1.35, fontWeight: 600 }}>
-          Penerima manfaat tarif khusus Rp 4.000:
+          Penerima manfaat tarif khusus Rp 2.000:
         </p>
       </div>
 
@@ -390,11 +428,10 @@ const Scene2PenerimaManfaat: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: 46,
                     flexShrink: 0,
                   }}
                 >
-                  {item.ikon}
+                  {item.icon}
                 </div>
                 <div>
                   <div style={{ fontSize: 42, fontWeight: 900, color: PALETTE.navy, lineHeight: 1.1 }}>
@@ -414,8 +451,8 @@ const Scene2PenerimaManfaat: React.FC = () => {
                   fontSize: 26,
                   fontWeight: 900,
                 }}
-              >
-                Rp 4.000
+               >
+                Rp 2.000
               </div>
             </div>
           );
@@ -423,10 +460,11 @@ const Scene2PenerimaManfaat: React.FC = () => {
       </div>
 
       <BackgroundTransDepok />
-      <KarakterGitaCenter ukuran={450} bawah={-30} />
+      <KarakterGitaCenter karakter="hubi" ukuran={450} bawah={-30} />
     </AbsoluteFill>
   );
 };
+
 const Scene3LinkBarcodeDokumen: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -435,9 +473,9 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
   const browserPop = spring({ frame, fps, config: { damping: 15 } });
   const docBoxPop = spring({ frame: frame - 140, fps, config: { damping: 15 } });
   const dokumen = [
-    { nama: 'KTP / Identitas', ket: 'Asli & Masih Berlaku', ikon: '🪪', delay: 160 },
-    { nama: 'Nomor Telepon', ket: 'Aktif WhatsApp', ikon: '🪪', delay: 190 },
-    { nama: 'Kartu Uang Elektronik', ket: 'e-Money / Flazz / TapCash / Brizzi', ikon: '🪪', delay: 220 },
+    { nama: 'KTP / Identitas', ket: 'Asli & Masih Berlaku', icon: <CreditCard size={42} color={PALETTE.navy} />, delay: 160 },
+    { nama: 'Nomor Telepon', ket: 'Aktif WhatsApp', icon: <CreditCard size={42} color={PALETTE.navy} />, delay: 190 },
+    { nama: 'Kartu Uang Elektronik', ket: 'e-Money / Flazz / TapCash / Brizzi', icon: <CreditCard size={42} color={PALETTE.navy} />, delay: 220 },
   ];
 
   return (
@@ -507,7 +545,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
               1. Buka Link atau Scan Barcode:
             </div>
             <div style={{ display: 'flex', gap: 12 }}>
-              {['Difabel', 'Lansia', 'Pelajar'].map((kat, idx) => {
+              {['Difabel', 'Lansia', 'Pelajar/Mahasiswa'].map((kat, idx) => {
                 const aktif = frame > 45 + idx * 25 && frame < 85 + idx * 25;
                 return (
                   <div
@@ -611,7 +649,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-                  <div style={{ fontSize: 42, flexShrink: 0 }}>{doc.ikon}</div>
+                  <div style={{ flexShrink: 0 }}>{doc.icon}</div>
                   <div>
                     <div style={{ fontSize: 25, fontWeight: 900, color: PALETTE.navy }}>
                       {doc.nama}
@@ -664,7 +702,9 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
                 <div style={{ width: 112, height: 165, borderRadius: 16, border: `3px solid ${PALETTE.border}`, padding: 8, backgroundColor: PALETTE.white }}>
                   <Img src={staticFile(store.img)} style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                 </div>
-                <div style={{ fontSize: 26, fontWeight: 900, color: PALETTE.navy }}>✅ {store.label}</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 26, fontWeight: 900, color: PALETTE.navy }}>
+                  <CheckCircle2 size={26} color="#16A34A" /> {store.label}
+                </div>
               </div>
             ))}
           </div>
@@ -696,23 +736,26 @@ const Scene4SyaratKategori: React.FC = () => {
 
   const blok = [
     {
-      judul: '\u{267F} KATEGORI DIFABEL',
+      judul: 'KATEGORI DIFABEL',
+      icon: <Accessibility size={32} color={PALETTE.blue} />,
       syarat1: 'Tanpa batas usia • Wajib melampirkan:',
       highlight: 'KPD / Surat dari Puskesmas atau Rumah Sakit',
       delay: 5,
       hlDelay: 55,
     },
     {
-      judul: '\u{1F474} KATEGORI LANSIA',
+      judul: 'KATEGORI LANSIA',
+      icon: <User size={32} color={PALETTE.blue} />,
       syarat1: 'Syarat usia penerima manfaat:',
       highlight: 'Usia Minimal 60 Tahun',
       delay: 165,
       hlDelay: 205,
     },
     {
-      judul: '\u{1F393} KATEGORI PELAJAR',
-      syarat1: 'Usia 7 – 18 Tahun • Wajib melampirkan:',
-      highlight: 'Nomor Induk Siswa Nasional (NISN)',
+      judul: 'KATEGORI PELAJAR / MAHASISWA',
+      icon: <GraduationCap size={32} color={PALETTE.blue} />,
+      syarat1: 'Pelajar & Mahasiswa Aktif • Melampirkan:',
+      highlight: 'NISN (Pelajar) / Kartu Mahasiswa (KTM)',
       delay: 270,
       hlDelay: 330,
     },
@@ -758,8 +801,8 @@ const Scene4SyaratKategori: React.FC = () => {
                 boxShadow: '0 10px 0 #0F294A',
               }}
             >
-              <div style={{ fontSize: 34, fontWeight: 900, color: PALETTE.blue, marginBottom: 8 }}>
-                {b.judul}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 34, fontWeight: 900, color: PALETTE.blue, marginBottom: 8 }}>
+                {b.icon} {b.judul}
               </div>
               <div style={{ fontSize: 28, color: PALETTE.slate, fontWeight: 600, marginBottom: 10 }}>
                 {b.syarat1}
@@ -773,7 +816,7 @@ const Scene4SyaratKategori: React.FC = () => {
       </div>
 
       <BackgroundTransDepok />
-      <KarakterGitaCenter ukuran={450} bawah={-30} />
+      <KarakterGitaCenter karakter="hubi" ukuran={450} bawah={-30} />
     </AbsoluteFill>
   );
 };
@@ -853,9 +896,12 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
                 fontWeight: 700,
                 color: PALETTE.slate,
                 border: '2px solid #CBD5E1',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 10,
               }}
             >
-              {'\u{2705}'} {field}
+              <CheckCircle2 size={24} color="#16A34A" /> {field}
             </div>
           ))}
         </div>
@@ -869,9 +915,19 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
             borderRadius: 16,
             fontSize: 31,
             fontWeight: 900,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 12,
           }}
         >
-          {frame > 230 ? '\u{2705} DATA BERHASIL DIKIRIM!' : 'KLIK KIRIM'}
+          {frame > 230 ? (
+            <>
+              <CheckCircle2 size={32} color={PALETTE.white} /> DATA BERHASIL DIKIRIM!
+            </>
+          ) : (
+            'KLIK KIRIM'
+          )}
         </div>
       </div>
 
@@ -892,11 +948,11 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
         >
           <div>
             <div style={{ fontSize: 22, fontWeight: 800, color: PALETTE.navy }}>PANTAU PENGAJUAN</div>
-            <div style={{ fontSize: 34, fontWeight: 900, color: PALETTE.navy, marginTop: 2 }}>
-              🔍 Cek Status Registrasi Kartu
+            <div style={{ fontSize: 34, fontWeight: 900, color: PALETTE.navy, marginTop: 2, display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Search size={32} color={PALETTE.navy} /> Cek Status Registrasi Kartu
             </div>
           </div>
-          <span style={{ fontSize: 42 }}>{'\u{1F4AC}'}</span>
+          <HelpCircle size={42} color={PALETTE.navy} />
         </div>
 
         <div
@@ -917,11 +973,11 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
             <div style={{ fontSize: 22, fontWeight: 700, color: PALETTE.yellow }}>
               KESULITAN? HUBUNGI CS
             </div>
-            <div style={{ fontSize: 38, fontWeight: 900, letterSpacing: 1, marginTop: 2 }}>
-              {'\u{1F4DE}'} 0812-8228-4902
+            <div style={{ fontSize: 38, fontWeight: 900, letterSpacing: 1, marginTop: 2, display: 'flex', alignItems: 'center', gap: 12 }}>
+              <Phone size={38} color={PALETTE.yellow} /> 0812-8228-4902
             </div>
           </div>
-          <span style={{ fontSize: 42 }}>{'\u{1F4AC}'}</span>
+          <MessageSquare size={42} color={PALETTE.yellow} />
         </div>
       </div>
 
@@ -973,7 +1029,7 @@ const Scene6Closing: React.FC = () => {
             marginBottom: 24,
           }}
         >
-          MULAI 1 JANUARI 2027 • TARIF KHUSUS RP 4.000
+          MULAI 17 DESEMBER 2026 • TARIF KHUSUS RP 2.000
         </div>
 
         <h1
@@ -1058,46 +1114,44 @@ const Scene6Closing: React.FC = () => {
         </div>
       </div>
 
-      <KarakterGitaCenter ukuran={460} bawah={-30} />
+      <KarakterGitaCenter karakter="duet" ukuran={460} bawah={-30} />
     </AbsoluteFill>
   );
 };
 
 export const TransDepokShort: React.FC = () => {
   return (
-    <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
-      <Audio src={staticFile('NarasiMotionGrafisPastiOke.mp3')} />
-
-      <Sequence from={0} durationInFrames={511}>
+                <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
+      <Sequence durationInFrames={595}>
+        <Audio src={staticFile('vo/vo_01_gita.mp3')} />
         <Scene1TarifBaru />
       </Sequence>
 
-      <Sequence from={511} durationInFrames={175}>
+      <Sequence from={595} durationInFrames={278}>
+        <Audio src={staticFile('vo/vo_02_hubi.mp3')} />
         <Scene2PenerimaManfaat />
       </Sequence>
 
-      <Sequence from={686} durationInFrames={609}>
+      <Sequence from={873} durationInFrames={686}>
+        <Audio src={staticFile('vo/vo_03_gita.mp3')} />
         <Scene3LinkBarcodeDokumen />
       </Sequence>
 
-      <Sequence from={1295} durationInFrames={401}>
+      <Sequence from={1559} durationInFrames={573}>
+        <Audio src={staticFile('vo/vo_04_hubi.mp3')} />
         <Scene4SyaratKategori />
       </Sequence>
 
-      <Sequence from={1696} durationInFrames={648}>
+      <Sequence from={2132} durationInFrames={549}>
+        <Audio src={staticFile('vo/vo_05_gita.mp3')} />
         <Scene5CaraDaftarDanCS />
       </Sequence>
 
-      <Sequence from={2344} durationInFrames={250}>
+      <Sequence from={2681} durationInFrames={238}>
+        <Audio src={staticFile('vo/vo_06_gita.mp3')} volume={0.85} />
+        <Audio src={staticFile('vo/vo_06_hubi_sync.mp3')} volume={0.85} />
         <Scene6Closing />
       </Sequence>
     </AbsoluteFill>
   );
 };
-
-
-
-
-
-
-

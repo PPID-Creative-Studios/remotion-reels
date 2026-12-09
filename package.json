@@ -11,13 +11,18 @@
   "dependencies": {
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
+    "@remotion/captions": "^4.0.548",
     "@remotion/cli": "4.0.545",
     "@remotion/media-utils": "4.0.545",
+    "@remotion/paths": "^4.0.548",
     "@remotion/three": "^4.0.547",
     "@types/three": "^0.187.0",
+    "lucide-react": "^1.87.0",
+    "maplibre-gl": "^6.20.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.545",
+    "roughjs": "^4.6.6",
     "three": "^0.187.0"
   },
   "devDependencies": {

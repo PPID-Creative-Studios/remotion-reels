@@ -1,0 +1,902 @@
+[
+  {
+    "text": "Perhatian",
+    "startMs": 0,
+    "endMs": 580
+  },
+  {
+    "text": "warga",
+    "startMs": 580,
+    "endMs": 920
+  },
+  {
+    "text": "depok,",
+    "startMs": 920,
+    "endMs": 1300
+  },
+  {
+    "text": "mulai",
+    "startMs": 1740,
+    "endMs": 1980
+  },
+  {
+    "text": "1",
+    "startMs": 1980,
+    "endMs": 2300
+  },
+  {
+    "text": "januari",
+    "startMs": 2300,
+    "endMs": 2800
+  },
+  {
+    "text": "2020",
+    "startMs": 2800,
+    "endMs": 3440
+  },
+  {
+    "text": "-17",
+    "startMs": 3440,
+    "endMs": 4180
+  },
+  {
+    "text": "layanan",
+    "startMs": 4180,
+    "endMs": 4720
+  },
+  {
+    "text": "trans",
+    "startMs": 4720,
+    "endMs": 4980
+  },
+  {
+    "text": "depok,",
+    "startMs": 4980,
+    "endMs": 5500
+  },
+  {
+    "text": "rasmi",
+    "startMs": 5640,
+    "endMs": 5940
+  },
+  {
+    "text": "bertarif,",
+    "startMs": 5940,
+    "endMs": 6560
+  },
+  {
+    "text": "dengan",
+    "startMs": 7020,
+    "endMs": 7180
+  },
+  {
+    "text": "2",
+    "startMs": 7180,
+    "endMs": 7440
+  },
+  {
+    "text": "kategori,",
+    "startMs": 7440,
+    "endMs": 7960
+  },
+  {
+    "text": "yaitu",
+    "startMs": 8300,
+    "endMs": 8580
+  },
+  {
+    "text": "tarif",
+    "startMs": 8580,
+    "endMs": 8960
+  },
+  {
+    "text": "umum",
+    "startMs": 8960,
+    "endMs": 9240
+  },
+  {
+    "text": "dan",
+    "startMs": 9240,
+    "endMs": 9520
+  },
+  {
+    "text": "tarif",
+    "startMs": 9520,
+    "endMs": 10000
+  },
+  {
+    "text": "husus.",
+    "startMs": 10000,
+    "endMs": 10500
+  },
+  {
+    "text": "Tarif",
+    "startMs": 10700,
+    "endMs": 11160
+  },
+  {
+    "text": "umum",
+    "startMs": 11160,
+    "endMs": 11480
+  },
+  {
+    "text": "sebesar",
+    "startMs": 11480,
+    "endMs": 12020
+  },
+  {
+    "text": "6",
+    "startMs": 12020,
+    "endMs": 12300
+  },
+  {
+    "text": ".000",
+    "startMs": 12300,
+    "endMs": 12580
+  },
+  {
+    "text": "piah,",
+    "startMs": 12580,
+    "endMs": 13120
+  },
+  {
+    "text": "sedangkan",
+    "startMs": 13400,
+    "endMs": 13740
+  },
+  {
+    "text": "tarif",
+    "startMs": 13740,
+    "endMs": 14100
+  },
+  {
+    "text": "husus",
+    "startMs": 14100,
+    "endMs": 14500
+  },
+  {
+    "text": "sebesar",
+    "startMs": 14500,
+    "endMs": 15100
+  },
+  {
+    "text": "4",
+    "startMs": 15100,
+    "endMs": 15400
+  },
+  {
+    "text": ".000",
+    "startMs": 15400,
+    "endMs": 15740
+  },
+  {
+    "text": "piah.",
+    "startMs": 15740,
+    "endMs": 16200
+  },
+  {
+    "text": "Tarif",
+    "startMs": 16500,
+    "endMs": 16780
+  },
+  {
+    "text": "husus",
+    "startMs": 16780,
+    "endMs": 17080
+  },
+  {
+    "text": "ini",
+    "startMs": 17080,
+    "endMs": 17360
+  },
+  {
+    "text": "berlaku",
+    "startMs": 17360,
+    "endMs": 17820
+  },
+  {
+    "text": "untuk",
+    "startMs": 17820,
+    "endMs": 18060
+  },
+  {
+    "text": "3",
+    "startMs": 18060,
+    "endMs": 18420
+  },
+  {
+    "text": "kategori,",
+    "startMs": 18420,
+    "endMs": 19020
+  },
+  {
+    "text": "yaitu,",
+    "startMs": 19360,
+    "endMs": 19800
+  },
+  {
+    "text": "divabel,",
+    "startMs": 20280,
+    "endMs": 20580
+  },
+  {
+    "text": "lansia,",
+    "startMs": 21040,
+    "endMs": 21440
+  },
+  {
+    "text": "dan",
+    "startMs": 21800,
+    "endMs": 21900
+  },
+  {
+    "text": "pelajar.",
+    "startMs": 21900,
+    "endMs": 22440
+  },
+  {
+    "text": "Bagaimana",
+    "startMs": 22820,
+    "endMs": 23280
+  },
+  {
+    "text": "cara",
+    "startMs": 23280,
+    "endMs": 23540
+  },
+  {
+    "text": "mendapatkannya?",
+    "startMs": 23540,
+    "endMs": 24300
+  },
+  {
+    "text": "Cukup",
+    "startMs": 24300,
+    "endMs": 24980
+  },
+  {
+    "text": "buka",
+    "startMs": 24980,
+    "endMs": 25260
+  },
+  {
+    "text": "link",
+    "startMs": 25260,
+    "endMs": 25420
+  },
+  {
+    "text": "pendaftaran",
+    "startMs": 25420,
+    "endMs": 26040
+  },
+  {
+    "text": "di",
+    "startMs": 26040,
+    "endMs": 26320
+  },
+  {
+    "text": "daftar",
+    "startMs": 26320,
+    "endMs": 26860
+  },
+  {
+    "text": ".karchisco",
+    "startMs": 26860,
+    "endMs": 27620
+  },
+  {
+    "text": ".id",
+    "startMs": 27620,
+    "endMs": 28300
+  },
+  {
+    "text": "atau",
+    "startMs": 28300,
+    "endMs": 28920
+  },
+  {
+    "text": "scan",
+    "startMs": 28920,
+    "endMs": 29260
+  },
+  {
+    "text": "barcode",
+    "startMs": 29260,
+    "endMs": 29640
+  },
+  {
+    "text": "di",
+    "startMs": 29640,
+    "endMs": 29820
+  },
+  {
+    "text": "layar,",
+    "startMs": 29820,
+    "endMs": 30260
+  },
+  {
+    "text": "lalu",
+    "startMs": 30540,
+    "endMs": 30700
+  },
+  {
+    "text": "pilih",
+    "startMs": 30700,
+    "endMs": 31020
+  },
+  {
+    "text": "kategori",
+    "startMs": 31020,
+    "endMs": 31400
+  },
+  {
+    "text": "yang",
+    "startMs": 31400,
+    "endMs": 31580
+  },
+  {
+    "text": "sesuai.",
+    "startMs": 31580,
+    "endMs": 32080
+  },
+  {
+    "text": "Atau",
+    "startMs": 32540,
+    "endMs": 33000
+  },
+  {
+    "text": "bisa",
+    "startMs": 33000,
+    "endMs": 33200
+  },
+  {
+    "text": "juga",
+    "startMs": 33200,
+    "endMs": 33560
+  },
+  {
+    "text": "mendaftar",
+    "startMs": 33560,
+    "endMs": 34160
+  },
+  {
+    "text": "melalui",
+    "startMs": 34160,
+    "endMs": 34540
+  },
+  {
+    "text": "aplikasi",
+    "startMs": 34540,
+    "endMs": 35080
+  },
+  {
+    "text": "trans",
+    "startMs": 35080,
+    "endMs": 35340
+  },
+  {
+    "text": "depok",
+    "startMs": 35340,
+    "endMs": 35720
+  },
+  {
+    "text": "yang",
+    "startMs": 35720,
+    "endMs": 36020
+  },
+  {
+    "text": "kersedia",
+    "startMs": 36020,
+    "endMs": 36380
+  },
+  {
+    "text": "di",
+    "startMs": 36380,
+    "endMs": 36660
+  },
+  {
+    "text": "App",
+    "startMs": 36660,
+    "endMs": 36820
+  },
+  {
+    "text": "Store",
+    "startMs": 36820,
+    "endMs": 37100
+  },
+  {
+    "text": "dan",
+    "startMs": 37100,
+    "endMs": 37400
+  },
+  {
+    "text": "Play",
+    "startMs": 37400,
+    "endMs": 37640
+  },
+  {
+    "text": "Store.",
+    "startMs": 37640,
+    "endMs": 37920
+  },
+  {
+    "text": "Siapkan",
+    "startMs": 38480,
+    "endMs": 38860
+  },
+  {
+    "text": "dokument",
+    "startMs": 38860,
+    "endMs": 39140
+  },
+  {
+    "text": "utama",
+    "startMs": 39140,
+    "endMs": 39660
+  },
+  {
+    "text": "berupa",
+    "startMs": 39660,
+    "endMs": 40040
+  },
+  {
+    "text": "KTP,",
+    "startMs": 40040,
+    "endMs": 40620
+  },
+  {
+    "text": "nomor",
+    "startMs": 41080,
+    "endMs": 41320
+  },
+  {
+    "text": "telefon",
+    "startMs": 41320,
+    "endMs": 41600
+  },
+  {
+    "text": "aktif,",
+    "startMs": 41600,
+    "endMs": 42220
+  },
+  {
+    "text": "dan",
+    "startMs": 42420,
+    "endMs": 42440
+  },
+  {
+    "text": "kartu",
+    "startMs": 42440,
+    "endMs": 42920
+  },
+  {
+    "text": "uang",
+    "startMs": 42920,
+    "endMs": 43120
+  },
+  {
+    "text": "elektronik.",
+    "startMs": 43120,
+    "endMs": 43840
+  },
+  {
+    "text": "Untuk",
+    "startMs": 44240,
+    "endMs": 44540
+  },
+  {
+    "text": "kategori",
+    "startMs": 44540,
+    "endMs": 44920
+  },
+  {
+    "text": "divabel",
+    "startMs": 44920,
+    "endMs": 45380
+  },
+  {
+    "text": "tanpa",
+    "startMs": 45380,
+    "endMs": 45840
+  },
+  {
+    "text": "batas",
+    "startMs": 45840,
+    "endMs": 46140
+  },
+  {
+    "text": "usia,",
+    "startMs": 46140,
+    "endMs": 46600
+  },
+  {
+    "text": "wajib",
+    "startMs": 47000,
+    "endMs": 47240
+  },
+  {
+    "text": "melampirkan",
+    "startMs": 47240,
+    "endMs": 47860
+  },
+  {
+    "text": "KPD,",
+    "startMs": 47860,
+    "endMs": 48340
+  },
+  {
+    "text": "atau",
+    "startMs": 48620,
+    "endMs": 48820
+  },
+  {
+    "text": "surat",
+    "startMs": 48820,
+    "endMs": 49260
+  },
+  {
+    "text": "dari",
+    "startMs": 49260,
+    "endMs": 49400
+  },
+  {
+    "text": "pukas",
+    "startMs": 49400,
+    "endMs": 49800
+  },
+  {
+    "text": "mas",
+    "startMs": 49800,
+    "endMs": 50040
+  },
+  {
+    "text": "atau",
+    "startMs": 50040,
+    "endMs": 50500
+  },
+  {
+    "text": "rumah",
+    "startMs": 50500,
+    "endMs": 50740
+  },
+  {
+    "text": "sakit.",
+    "startMs": 50740,
+    "endMs": 51180
+  },
+  {
+    "text": "Kategori",
+    "startMs": 51180,
+    "endMs": 52140
+  },
+  {
+    "text": "lansia",
+    "startMs": 52140,
+    "endMs": 52680
+  },
+  {
+    "text": "minimal",
+    "startMs": 52680,
+    "endMs": 53180
+  },
+  {
+    "text": "berusia",
+    "startMs": 53180,
+    "endMs": 53800
+  },
+  {
+    "text": "60",
+    "startMs": 53800,
+    "endMs": 54220
+  },
+  {
+    "text": "tahun.",
+    "startMs": 54220,
+    "endMs": 54780
+  },
+  {
+    "text": "Kategori",
+    "startMs": 55320,
+    "endMs": 55900
+  },
+  {
+    "text": "pelajar,",
+    "startMs": 55900,
+    "endMs": 56500
+  },
+  {
+    "text": "usia",
+    "startMs": 56640,
+    "endMs": 56980
+  },
+  {
+    "text": "7",
+    "startMs": 56980,
+    "endMs": 57320
+  },
+  {
+    "text": "-18",
+    "startMs": 57320,
+    "endMs": 58120
+  },
+  {
+    "text": "tahun,",
+    "startMs": 58120,
+    "endMs": 58820
+  },
+  {
+    "text": "wajib",
+    "startMs": 59300,
+    "endMs": 59520
+  },
+  {
+    "text": "melampirkan",
+    "startMs": 59520,
+    "endMs": 60200
+  },
+  {
+    "text": "NESM.",
+    "startMs": 60200,
+    "endMs": 61140
+  },
+  {
+    "text": "Setelah",
+    "startMs": 61480,
+    "endMs": 61780
+  },
+  {
+    "text": "dokument",
+    "startMs": 61780,
+    "endMs": 62080
+  },
+  {
+    "text": "siap,",
+    "startMs": 62080,
+    "endMs": 62600
+  },
+  {
+    "text": "klik",
+    "startMs": 63000,
+    "endMs": 63120
+  },
+  {
+    "text": "registrasi",
+    "startMs": 63120,
+    "endMs": 63720
+  },
+  {
+    "text": "sekarang,",
+    "startMs": 63720,
+    "endMs": 64099
+  },
+  {
+    "text": "isi",
+    "startMs": 64560,
+    "endMs": 64760
+  },
+  {
+    "text": "data",
+    "startMs": 64760,
+    "endMs": 64900
+  },
+  {
+    "text": "lengkap,",
+    "startMs": 64900,
+    "endMs": 65400
+  },
+  {
+    "text": "upload",
+    "startMs": 65800,
+    "endMs": 66020
+  },
+  {
+    "text": "KTP,",
+    "startMs": 66020,
+    "endMs": 66580
+  },
+  {
+    "text": "foto",
+    "startMs": 66940,
+    "endMs": 67100
+  },
+  {
+    "text": "diri,",
+    "startMs": 67100,
+    "endMs": 67600
+  },
+  {
+    "text": "dan",
+    "startMs": 67780,
+    "endMs": 67820
+  },
+  {
+    "text": "kartu",
+    "startMs": 67820,
+    "endMs": 68260
+  },
+  {
+    "text": "elektronik,",
+    "startMs": 68260,
+    "endMs": 68940
+  },
+  {
+    "text": "lalu",
+    "startMs": 69200,
+    "endMs": 69400
+  },
+  {
+    "text": "klik",
+    "startMs": 69400,
+    "endMs": 69840
+  },
+  {
+    "text": "kirim.",
+    "startMs": 69840,
+    "endMs": 70220
+  },
+  {
+    "text": "Kamu",
+    "startMs": 70600,
+    "endMs": 70820
+  },
+  {
+    "text": "juga",
+    "startMs": 70820,
+    "endMs": 71060
+  },
+  {
+    "text": "bisa",
+    "startMs": 71060,
+    "endMs": 71380
+  },
+  {
+    "text": "memantau",
+    "startMs": 71380,
+    "endMs": 71820
+  },
+  {
+    "text": "pengajuan",
+    "startMs": 71820,
+    "endMs": 72460
+  },
+  {
+    "text": "di",
+    "startMs": 72460,
+    "endMs": 72660
+  },
+  {
+    "text": "menunjak",
+    "startMs": 72660,
+    "endMs": 73160
+  },
+  {
+    "text": "status",
+    "startMs": 73160,
+    "endMs": 73540
+  },
+  {
+    "text": "registrasi",
+    "startMs": 73540,
+    "endMs": 74240
+  },
+  {
+    "text": "kartu,",
+    "startMs": 74240,
+    "endMs": 74740
+  },
+  {
+    "text": "atau",
+    "startMs": 75000,
+    "endMs": 75220
+  },
+  {
+    "text": "hubungi",
+    "startMs": 75220,
+    "endMs": 75780
+  },
+  {
+    "text": "CS",
+    "startMs": 75780,
+    "endMs": 76160
+  },
+  {
+    "text": "jika",
+    "startMs": 76160,
+    "endMs": 76700
+  },
+  {
+    "text": "mengalami",
+    "startMs": 76700,
+    "endMs": 77100
+  },
+  {
+    "text": "kesulitan.",
+    "startMs": 77100,
+    "endMs": 77620
+  },
+  {
+    "text": "Yuh,",
+    "startMs": 77620,
+    "endMs": 78360
+  },
+  {
+    "text": "segera",
+    "startMs": 78520,
+    "endMs": 78840
+  },
+  {
+    "text": "daftar",
+    "startMs": 78840,
+    "endMs": 79280
+  },
+  {
+    "text": "dan",
+    "startMs": 79280,
+    "endMs": 79460
+  },
+  {
+    "text": "nikmati",
+    "startMs": 79460,
+    "endMs": 80020
+  },
+  {
+    "text": "tarif",
+    "startMs": 80020,
+    "endMs": 80380
+  },
+  {
+    "text": "khusus",
+    "startMs": 80380,
+    "endMs": 80640
+  },
+  {
+    "text": "trans",
+    "startMs": 80640,
+    "endMs": 80860
+  },
+  {
+    "text": "depok.",
+    "startMs": 80860,
+    "endMs": 81380
+  },
+  {
+    "text": "Ingin",
+    "startMs": 81680,
+    "endMs": 81880
+  },
+  {
+    "text": "pendaftaran",
+    "startMs": 81880,
+    "endMs": 82380
+  },
+  {
+    "text": "lebih",
+    "startMs": 82380,
+    "endMs": 82620
+  },
+  {
+    "text": "mudah,",
+    "startMs": 82620,
+    "endMs": 83100
+  },
+  {
+    "text": "scan",
+    "startMs": 83380,
+    "endMs": 83620
+  },
+  {
+    "text": "di",
+    "startMs": 83620,
+    "endMs": 83760
+  },
+  {
+    "text": "sini",
+    "startMs": 83760,
+    "endMs": 84040
+  },
+  {
+    "text": "ya.",
+    "startMs": 84040,
+    "endMs": 84280
+  }
+]

@@ -1,3 +1,4 @@
+import { VoxExplainerDemo } from './VoxExplainerDemo';
 import { Composition } from 'remotion';
 import { TransDepokShort } from './TransDepokShort';
 import { SsaEnggramPreview } from './SsaEnggramPreview';
@@ -29,6 +30,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+          <Composition id="VoxExplainerPreview" component={VoxExplainerDemo} durationInFrames={240} fps={30} width={1920} height={1080} defaultProps={{ character: 'gita' as const }} />
     </>
-  );
+);
 };

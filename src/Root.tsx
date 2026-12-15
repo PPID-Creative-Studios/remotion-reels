@@ -1,7 +1,8 @@
-import { VoxExplainerDemo } from './VoxExplainerDemo';
+﻿import { VoxExplainerDemo } from './VoxExplainerDemo';
 import { Composition } from 'remotion';
 import { TransDepokShort } from './TransDepokShort';
 import { SsaEnggramPreview } from './SsaEnggramPreview';
+import { DepokStreetPreview } from './DepokStreetPreview';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -17,7 +18,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TransDepokLandscape"
         component={TransDepokShort}
-        durationInFrames={2919}
+        durationInFrames={3615}
         fps={30}
         width={1920}
         height={1080}
@@ -30,7 +31,25 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-          <Composition id="VoxExplainerPreview" component={VoxExplainerDemo} durationInFrames={240} fps={30} width={1920} height={1080} defaultProps={{ character: 'gita' as const }} />
+      <Composition
+        id="VoxExplainerPreview"
+        component={VoxExplainerDemo}
+        durationInFrames={240}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ character: 'gita' as const }}
+      />
+      <Composition
+        id="DepokStreetPreview"
+        component={DepokStreetPreview}
+        durationInFrames={240}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
     </>
-);
+  );
 };
+
+

@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   AbsoluteFill,
   Audio,
@@ -203,16 +203,16 @@ const Scene1TarifBaru: React.FC = () => {
       }}
     >
       <div
-          style={{
-            fontSize: 19,
-            fontWeight: 600,
-            color: '#475569',
-            marginBottom: 8,
-          }}
-        >
-          Berdasarkan PMK No. 79 Tahun 2026 &amp; PM No. 44 Tahun 2023
-        </div>
-        <div style={{ transform: `translateY(${(1 - titlePop) * 30}px)`, opacity: titlePop, zIndex: 20 }}>
+        style={{
+          fontSize: 19,
+          fontWeight: 600,
+          color: '#475569',
+          marginBottom: 8,
+        }}
+      >
+        Berdasarkan PMK No. 79 Tahun 2026 &amp; PM No. 44 Tahun 2023
+      </div>
+      <div style={{ transform: `translateY(${(1 - titlePop) * 30}px)`, opacity: titlePop, zIndex: 20 }}>
         <HeaderBadge label="DISHUB KOTA DEPOK • INFO TARIF" />
         <h1
           style={{
@@ -451,7 +451,7 @@ const Scene2PenerimaManfaat: React.FC = () => {
                   fontSize: 26,
                   fontWeight: 900,
                 }}
-               >
+              >
                 Rp 2.000
               </div>
             </div>
@@ -598,7 +598,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
                   width: '100%',
                   height: '100%',
                   objectFit: 'contain',
-                  translate: '1.6px 0px'
+                  translate: '1.6px 0px',
                 }}
               />
             </div>
@@ -776,7 +776,7 @@ const Scene4SyaratKategori: React.FC = () => {
       <div style={{ zIndex: 20 }}>
         <HeaderBadge label="SYARAT KHUSUS PER KATEGORI" />
         <h2 style={{ fontSize: 56, fontWeight: 900, color: PALETTE.navy, marginTop: 20 }}>
-          Cek Syarat Tambahannya:
+          Cek Syarat Tambahahannya:
         </h2>
       </div>
 
@@ -987,6 +987,306 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
   );
 };
 
+const TITIK_PERGI = [
+  'Kembang Lio',
+  'Anyelir',
+  'Jalan Dukuh',
+  'Secawan',
+  'Sekolah Setia Negara',
+  'RS Bhakti Yudha',
+  'Cakra Buana',
+  'Simpang Kodim',
+  'DTC',
+  'Alfamidi Sawangan',
+  'Tol Sawangan',
+  'Simpang Parung Bingung',
+  'Terminal Sawangan',
+  'Yapan',
+  'Rivaria',
+  'SDN Sawangan',
+  'RSUD Sawangan',
+  'Simpang Pengasinan 1',
+  'Alun-Alun',
+  'BSSN',
+  'Simpang McD Bojongsari',
+  'Hypermart',
+  'Kecamatan Bojongsari',
+  'UIN Bojongsari',
+  'Perumahan Gardens Sawangan',
+];
+
+const TITIK_PULANG = [
+  'Mie Nonjol',
+  'Kecamatan Bojongsari 2',
+  'SDN Bojongsari',
+  'Starbucks Shila Sawangan',
+  'Simpang McD Bojongsari 2',
+  'Depan BSSN',
+  'Depan Villa Risky',
+  'Simpangan Pengasinan 2',
+  'Kecamatan Sawangan',
+  'SDN Sawangan 2',
+  'Puskesmas Sawangan 2',
+  'Enggram 1',
+  'Enggram 2',
+  'Enggram 3',
+  'Depan Selayang Pandang',
+  'Tol Sawangan 2',
+  'Simpang Parung Bingung',
+  'Setelah Tol Sawangan',
+  'Depan DTC',
+  'Simpang Masjid Mampang',
+  'Depan Depok Mas',
+  'Simpang Tanah Baru',
+  'Taman Secawan 2',
+  'Taman Secawan 3',
+  'Apotek 2',
+  'Balaikota 2',
+  'ITC Depok',
+];
+
+const Scene5bTitikPemberhentian: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
+
+  const titlePop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
+  const cardLeftPop = spring({ frame: frame - 15, fps, config: { damping: 15, stiffness: 120 } });
+  const cardRightPop = spring({ frame: frame - 30, fps, config: { damping: 15, stiffness: 120 } });
+
+  const scrollProgress = Math.min(1, Math.max(0, (frame - 60) / 560));
+  const maxScrollPergi = 610;
+  const maxScrollPulang = 700;
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: PALETTE.bg,
+        padding: isLandscape ? '44px 42% 44px 56px' : '85px 44px 510px 44px',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        gap: 20,
+        fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
+      }}
+    >
+      <div style={{ transform: `translateY(${(1 - titlePop) * 26}px)`, opacity: titlePop, zIndex: 20 }}>
+        <HeaderBadge label="RUTE & TITIK PEMBERHENTIAN KORIDOR 2" />
+        <h2
+          style={{
+            fontSize: 48,
+            lineHeight: 1.15,
+            fontWeight: 900,
+            color: PALETTE.navy,
+            marginTop: 16,
+            marginBottom: 6,
+          }}
+        >
+          Terminal Depok <Stabilo delay={15}>⇄</Stabilo> Gardens Sawangan
+        </h2>
+        <p style={{ fontSize: 24, color: PALETTE.slate, fontWeight: 700, margin: 0 }}>
+          Naik &amp; turun resmi hanya di titik pemberhentian berikut:
+        </p>
+      </div>
+
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: isLandscape ? '1fr 1fr' : '1fr',
+          gap: 20,
+          width: '100%',
+          flex: 1,
+          minHeight: 0,
+          zIndex: 20,
+        }}
+      >
+        <div
+          style={{
+            opacity: cardLeftPop,
+            transform: `translateY(${(1 - cardLeftPop) * 24}px)`,
+            backgroundColor: PALETTE.white,
+            borderRadius: 24,
+            border: `4px solid ${PALETTE.navy}`,
+            boxShadow: '0 10px 0 #0F294A',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: PALETTE.navy,
+              color: PALETTE.white,
+              padding: '14px 20px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexShrink: 0,
+            }}
+          >
+            <span style={{ fontSize: 24, fontWeight: 900 }}>🚌 ARAH PERGI</span>
+            <span
+              style={{
+                backgroundColor: PALETTE.yellow,
+                color: PALETTE.navy,
+                padding: '4px 12px',
+                borderRadius: 999,
+                fontSize: 18,
+                fontWeight: 900,
+              }}
+            >
+              {TITIK_PERGI.length} TITIK
+            </span>
+          </div>
+
+          <div style={{ padding: '14px 18px', overflow: 'hidden', position: 'relative', flex: 1 }}>
+            <div
+              style={{
+                transform: `translateY(${-scrollProgress * maxScrollPergi}px)`,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+              }}
+            >
+              {TITIK_PERGI.map((titik, idx) => {
+                const isEndpoint = idx === 0 || idx === TITIK_PERGI.length - 1;
+                return (
+                  <div
+                    key={`pergi-${idx}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      backgroundColor: isEndpoint ? '#FEF9C3' : '#F8FAFC',
+                      border: `2px solid ${isEndpoint ? PALETTE.navy : PALETTE.border}`,
+                      borderRadius: 12,
+                      padding: '8px 12px',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: '50%',
+                        backgroundColor: isEndpoint ? PALETTE.navy : PALETTE.blue,
+                        color: isEndpoint ? PALETTE.yellow : PALETTE.white,
+                        fontSize: 15,
+                        fontWeight: 900,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span style={{ fontSize: 20, fontWeight: 800, color: PALETTE.navy, lineHeight: 1.2 }}>
+                      {titik}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            opacity: cardRightPop,
+            transform: `translateY(${(1 - cardRightPop) * 24}px)`,
+            backgroundColor: PALETTE.white,
+            borderRadius: 24,
+            border: `4px solid ${PALETTE.navy}`,
+            boxShadow: '0 10px 0 #0F294A',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: PALETTE.blue,
+              color: PALETTE.white,
+              padding: '14px 20px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexShrink: 0,
+            }}
+          >
+            <span style={{ fontSize: 24, fontWeight: 900 }}>🚌 ARAH PULANG</span>
+            <span
+              style={{
+                backgroundColor: PALETTE.yellow,
+                color: PALETTE.navy,
+                padding: '4px 12px',
+                borderRadius: 999,
+                fontSize: 18,
+                fontWeight: 900,
+              }}
+            >
+              {TITIK_PULANG.length} TITIK
+            </span>
+          </div>
+
+          <div style={{ padding: '14px 18px', overflow: 'hidden', position: 'relative', flex: 1 }}>
+            <div
+              style={{
+                transform: `translateY(${-scrollProgress * maxScrollPulang}px)`,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 8,
+              }}
+            >
+              {TITIK_PULANG.map((titik, idx) => {
+                const isEndpoint = idx === 0 || idx === TITIK_PULANG.length - 1;
+                return (
+                  <div
+                    key={`pulang-${idx}`}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 10,
+                      backgroundColor: isEndpoint ? '#FEF9C3' : '#F8FAFC',
+                      border: `2px solid ${isEndpoint ? PALETTE.navy : PALETTE.border}`,
+                      borderRadius: 12,
+                      padding: '8px 12px',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: 28,
+                        height: 28,
+                        borderRadius: '50%',
+                        backgroundColor: isEndpoint ? PALETTE.navy : PALETTE.sky,
+                        color: isEndpoint ? PALETTE.yellow : PALETTE.white,
+                        fontSize: 15,
+                        fontWeight: 900,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {idx + 1}
+                    </span>
+                    <span style={{ fontSize: 20, fontWeight: 800, color: PALETTE.navy, lineHeight: 1.2 }}>
+                      {titik}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <BackgroundTransDepok />
+      <KarakterGitaCenter karakter="gita" ukuran={450} bawah={-30} />
+    </AbsoluteFill>
+  );
+};
+
 const Scene6Closing: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -1103,7 +1403,7 @@ const Scene6Closing: React.FC = () => {
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  translate: '3px 3px'
+                  translate: '3px 3px',
                 }}
               />
             </div>
@@ -1121,7 +1421,7 @@ const Scene6Closing: React.FC = () => {
 
 export const TransDepokShort: React.FC = () => {
   return (
-                <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
+    <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
       <Sequence durationInFrames={595}>
         <Audio src={staticFile('vo/vo_01_gita.mp3')} />
         <Scene1TarifBaru />
@@ -1147,7 +1447,12 @@ export const TransDepokShort: React.FC = () => {
         <Scene5CaraDaftarDanCS />
       </Sequence>
 
-      <Sequence from={2681} durationInFrames={238}>
+      <Sequence from={2681} durationInFrames={696}>
+        <Audio src={staticFile('vo/vo_koridor2_rute.mp3')} />
+        <Scene5bTitikPemberhentian />
+      </Sequence>
+
+      <Sequence from={3377} durationInFrames={238}>
         <Audio src={staticFile('vo/vo_06_gita.mp3')} volume={0.85} />
         <Audio src={staticFile('vo/vo_06_hubi_sync.mp3')} volume={0.85} />
         <Scene6Closing />

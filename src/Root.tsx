@@ -18,7 +18,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TransDepokLandscape"
         component={TransDepokShort}
-        durationInFrames={3615}
+        durationInFrames={3572}
         fps={30}
         width={1920}
         height={1080}
@@ -51,5 +51,6 @@ export const RemotionRoot: React.FC = () => {
     </>
   );
 };
+
 
 

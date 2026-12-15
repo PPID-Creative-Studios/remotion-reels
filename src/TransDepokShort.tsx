@@ -1012,7 +1012,7 @@ const TITIK_PERGI = [
   'Hypermart',
   'Kecamatan Bojongsari',
   'UIN Bojongsari',
-  'Perumahan Gardens Sawangan',
+  'Halte Gardens',
 ];
 
 const TITIK_PULANG = [
@@ -1054,7 +1054,7 @@ const Scene5bTitikPemberhentian: React.FC = () => {
   const cardLeftPop = spring({ frame: frame - 15, fps, config: { damping: 15, stiffness: 120 } });
   const cardRightPop = spring({ frame: frame - 30, fps, config: { damping: 15, stiffness: 120 } });
 
-  const scrollProgress = Math.min(1, Math.max(0, (frame - 60) / 560));
+  const scrollProgress = Math.min(1, Math.max(0, (frame - 60) / 520));
   const maxScrollPergi = 610;
   const maxScrollPulang = 700;
 
@@ -1082,7 +1082,7 @@ const Scene5bTitikPemberhentian: React.FC = () => {
             marginBottom: 6,
           }}
         >
-          Terminal Depok <Stabilo delay={15}>⇄</Stabilo> Gardens Sawangan
+          Terminal Depok <Stabilo delay={15}>⇄</Stabilo> Halte Gardens
         </h2>
         <p style={{ fontSize: 24, color: PALETTE.slate, fontWeight: 700, margin: 0 }}>
           Naik &amp; turun resmi hanya di titik pemberhentian berikut:
@@ -1447,12 +1447,12 @@ export const TransDepokShort: React.FC = () => {
         <Scene5CaraDaftarDanCS />
       </Sequence>
 
-      <Sequence from={2681} durationInFrames={696}>
+      <Sequence from={2681} durationInFrames={653}>
         <Audio src={staticFile('vo/vo_koridor2_rute.mp3')} />
         <Scene5bTitikPemberhentian />
       </Sequence>
 
-      <Sequence from={3377} durationInFrames={238}>
+      <Sequence from={3334} durationInFrames={238}>
         <Audio src={staticFile('vo/vo_06_gita.mp3')} volume={0.85} />
         <Audio src={staticFile('vo/vo_06_hubi_sync.mp3')} volume={0.85} />
         <Scene6Closing />
@@ -1460,3 +1460,4 @@ export const TransDepokShort: React.FC = () => {
     </AbsoluteFill>
   );
 };
+

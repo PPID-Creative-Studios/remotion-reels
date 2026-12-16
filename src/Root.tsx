@@ -1,4 +1,5 @@
-﻿import { VoxExplainerDemo } from './VoxExplainerDemo';
+﻿import { TransDepokKoridor2Rute } from './TransDepokKoridor2Rute';
+import { VoxExplainerDemo } from './VoxExplainerDemo';
 import { Composition } from 'remotion';
 import { TransDepokShort } from './TransDepokShort';
 import { SsaEnggramPreview } from './SsaEnggramPreview';
@@ -16,9 +17,25 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
+        id="TransDepokKoridor2Rute"
+        component={TransDepokKoridor2Rute}
+        durationInFrames={653}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
         id="TransDepokLandscape"
         component={TransDepokShort}
         durationInFrames={3572}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="TransDepokKoridor2Rute"
+        component={TransDepokKoridor2Rute}
+        durationInFrames={653}
         fps={30}
         width={1920}
         height={1080}
@@ -32,6 +49,14 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
       />
       <Composition
+        id="TransDepokKoridor2Rute"
+        component={TransDepokKoridor2Rute}
+        durationInFrames={653}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
         id="VoxExplainerPreview"
         component={VoxExplainerDemo}
         durationInFrames={240}
@@ -41,6 +66,14 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ character: 'gita' as const }}
       />
       <Composition
+        id="TransDepokKoridor2Rute"
+        component={TransDepokKoridor2Rute}
+        durationInFrames={653}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
         id="DepokStreetPreview"
         component={DepokStreetPreview}
         durationInFrames={240}
@@ -48,9 +81,18 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
       />
+      <Composition
+        id="TransDepokKoridor2Rute"
+        component={TransDepokKoridor2Rute}
+        durationInFrames={653}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
     </>
   );
 };
+
 
 
 

@@ -1,4 +1,5 @@
-﻿import { TransDepokKoridor2Rute } from './TransDepokKoridor2Rute';
+﻿import { TransDepokShortResmi } from './TransDepokShortResmi';
+import { TransDepokKoridor2Rute } from './TransDepokKoridor2Rute';
 import { VoxExplainerDemo } from './VoxExplainerDemo';
 import { Composition } from 'remotion';
 import { TransDepokShort } from './TransDepokShort';
@@ -27,6 +28,7 @@ export const RemotionRoot: React.FC = () => {
     </>
   );
 };
+
 
 
 

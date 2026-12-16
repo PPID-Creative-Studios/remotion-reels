@@ -1,4 +1,5 @@
-﻿import { TransDepokShortResmi } from './TransDepokShortResmi';
+﻿import { DepokMapPreview } from './DepokMapPreview';
+import { TransDepokShortResmi } from './TransDepokShortResmi';
 import { TransDepokKoridor2Rute } from './TransDepokKoridor2Rute';
 import { VoxExplainerDemo } from './VoxExplainerDemo';
 import { Composition } from 'remotion';
@@ -16,6 +17,14 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1080}
         height={1920}
+      />
+      <Composition
+        id="DepokMapPreview"
+        component={DepokMapPreview}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
       />
       <Composition
         id="TransDepokLandscapeResmi"
@@ -36,6 +45,7 @@ export const RemotionRoot: React.FC = () => {
     </>
   );
 };
+
 
 
 

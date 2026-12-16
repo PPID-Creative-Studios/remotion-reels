@@ -19,11 +19,13 @@ export const DepokRouteMap: React.FC<{
   darkMode?: boolean;
   startFrame?: number;
   drawDurationFrames?: number;
+  badgeTitle?: string;
   style?: React.CSSProperties;
 }> = ({
   darkMode = false,
   startFrame = 15,
   drawDurationFrames = 240,
+  badgeTitle = 'KORIDOR 2 • TERMINAL DEPOK ⇄ HALTE GARDENS',
   style,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -34,10 +36,40 @@ export const DepokRouteMap: React.FC<{
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
 
+  const berangkatCoords = useMemo(
+    () =>
+      KORIDOR_2_STOPS.filter((s) => s.direction === 'berangkat').map(
+        (s) => [s.lng, s.lat] as [number, number]
+      ),
+    []
+  );
+
+  const pulangCoords = useMemo(
+    () =>
+      KORIDOR_2_STOPS.filter((s) => s.direction === 'pulang').map(
+        (s) => [s.lng, s.lat] as [number, number]
+      ),
+    []
+  );
+
   const allCoords = useMemo(
     () => KORIDOR_2_STOPS.map((s) => [s.lng, s.lat] as [number, number]),
     []
   );
+
+  const progress = interpolate(
+    frame,
+    [startFrame, startFrame + drawDurationFrames],
+    [0, 1],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+
+  const exactIndex = progress * (KORIDOR_2_STOPS.length - 1);
+  const activeIndex = Math.min(
+    KORIDOR_2_STOPS.length - 1,
+    Math.floor(exactIndex)
+  );
+  const currentStop = KORIDOR_2_STOPS[activeIndex];
 
   useEffect(() => {
     let cancelled = false;
@@ -82,7 +114,7 @@ export const DepokRouteMap: React.FC<{
           style: styleUrl,
           center: [106.784, -6.395],
           zoom: 12.6,
-          pitch: 28,
+          pitch: 32,
           bearing: -8,
           interactive: false,
           attributionControl: false,
@@ -91,38 +123,59 @@ export const DepokRouteMap: React.FC<{
         mapRef.current = map;
 
         map.on('load', () => {
-          map.addSource('transdepok-route', {
+          // Jalur Berangkat (Kuning Emas + Outline Navy)
+          map.addSource('route-berangkat', {
             type: 'geojson',
             data: {
               type: 'Feature',
               properties: {},
-              geometry: { type: 'LineString', coordinates: [allCoords[0]] },
+              geometry: { type: 'LineString', coordinates: [berangkatCoords[0]] },
             },
           });
 
           map.addLayer({
-            id: 'route-outline',
+            id: 'route-berangkat-outline',
             type: 'line',
-            source: 'transdepok-route',
+            source: 'route-berangkat',
             layout: { 'line-join': 'round', 'line-cap': 'round' },
-            paint: {
-              'line-color': '#0F294A',
-              'line-width': 11,
-              'line-opacity': 0.9,
+            paint: { 'line-color': '#0F294A', 'line-width': 11, 'line-opacity': 0.9 },
+          });
+
+          map.addLayer({
+            id: 'route-berangkat-main',
+            type: 'line',
+            source: 'route-berangkat',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': '#FACC15', 'line-width': 6 },
+          });
+
+          // Jalur Pulang (Biru Langit + Outline Navy)
+          map.addSource('route-pulang', {
+            type: 'geojson',
+            data: {
+              type: 'Feature',
+              properties: {},
+              geometry: { type: 'LineString', coordinates: [] },
             },
           });
 
           map.addLayer({
-            id: 'route-main',
+            id: 'route-pulang-outline',
             type: 'line',
-            source: 'transdepok-route',
+            source: 'route-pulang',
             layout: { 'line-join': 'round', 'line-cap': 'round' },
-            paint: {
-              'line-color': '#FACC15',
-              'line-width': 6,
-            },
+            paint: { 'line-color': '#0F294A', 'line-width': 10, 'line-opacity': 0.85 },
           });
 
+          map.addLayer({
+            id: 'route-pulang-main',
+            type: 'line',
+            source: 'route-pulang',
+            layout: { 'line-join': 'round', 'line-cap': 'round' },
+            paint: { 'line-color': '#38BDF8', 'line-width': 5 },
+          });
+
+          // Titik Halte
           map.addSource('transdepok-stops', {
             type: 'geojson',
             data: { type: 'FeatureCollection', features: [] },
@@ -133,8 +186,15 @@ export const DepokRouteMap: React.FC<{
             type: 'circle',
             source: 'transdepok-stops',
             paint: {
-              'circle-radius': ['case', ['get', 'isMajor'], 9, 5.5],
-              'circle-color': ['case', ['get', 'isMajor'], '#FACC15', '#1D4ED8'],
+              'circle-radius': ['case', ['get', 'isMajor'], 9.5, 5.5],
+              'circle-color': [
+                'case',
+                ['get', 'isMajor'],
+                '#FACC15',
+                ['==', ['get', 'direction'], 'berangkat'],
+                '#1D4ED8',
+                '#0284C7',
+              ],
               'circle-stroke-color': '#0F294A',
               'circle-stroke-width': 3,
             },
@@ -148,7 +208,7 @@ export const DepokRouteMap: React.FC<{
             layout: {
               'text-field': ['get', 'name'],
               'text-size': 15,
-              'text-offset': [0, -1.3],
+              'text-offset': [0, -1.35],
               'text-anchor': 'bottom',
               'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
             },
@@ -178,20 +238,12 @@ export const DepokRouteMap: React.FC<{
         mapRef.current = null;
       }
     };
-  }, [allCoords, darkMode, handle]);
+  }, [berangkatCoords, darkMode, handle]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
 
-    const progress = interpolate(
-      frame,
-      [startFrame, startFrame + drawDurationFrames],
-      [0, 1],
-      { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-    );
-
-    const exactIndex = progress * (allCoords.length - 1);
     const floorIdx = Math.floor(exactIndex);
     const frac = exactIndex - floorIdx;
 
@@ -205,14 +257,39 @@ export const DepokRouteMap: React.FC<{
       ]);
     }
 
-    const routeSource = map.getSource('transdepok-route');
-    if (routeSource) {
-      routeSource.setData({
+    const berangkatLen = berangkatCoords.length;
+    const visibleBerangkat = visibleCoords.slice(0, Math.min(visibleCoords.length, berangkatLen));
+    const visiblePulang =
+      visibleCoords.length > berangkatLen
+        ? [berangkatCoords[berangkatLen - 1], ...visibleCoords.slice(berangkatLen)]
+        : [];
+
+    const bSource = map.getSource('route-berangkat');
+    if (bSource) {
+      bSource.setData({
         type: 'Feature',
         properties: {},
         geometry: {
           type: 'LineString',
-          coordinates: visibleCoords.length >= 2 ? visibleCoords : [allCoords[0], allCoords[0]],
+          coordinates:
+            visibleBerangkat.length >= 2
+              ? visibleBerangkat
+              : [berangkatCoords[0], berangkatCoords[0]],
+        },
+      });
+    }
+
+    const pSource = map.getSource('route-pulang');
+    if (pSource) {
+      pSource.setData({
+        type: 'Feature',
+        properties: {},
+        geometry: {
+          type: 'LineString',
+          coordinates:
+            visiblePulang.length >= 2
+              ? visiblePulang
+              : [pulangCoords[0], pulangCoords[0]],
         },
       });
     }
@@ -224,23 +301,29 @@ export const DepokRouteMap: React.FC<{
         type: 'FeatureCollection',
         features: activeStops.map((s) => ({
           type: 'Feature',
-          properties: { name: s.name, isMajor: Boolean(s.isMajor) },
+          properties: {
+            name: s.name,
+            isMajor: Boolean(s.isMajor),
+            direction: s.direction,
+          },
           geometry: { type: 'Point', coordinates: [s.lng, s.lat] },
         })),
       });
     }
 
-    const camLng = interpolate(progress, [0, 0.5, 1], [106.815, 106.765, 106.784]);
-    const camLat = interpolate(progress, [0, 0.5, 1], [-6.394, -6.397, -6.395]);
-    const camZoom = interpolate(progress, [0, 0.5, 1], [13.2, 13.0, 12.65]);
+    const camLng = interpolate(progress, [0, 0.45, 0.8, 1], [106.815, 106.752, 106.788, 106.784]);
+    const camLat = interpolate(progress, [0, 0.45, 0.8, 1], [-6.394, -6.396, -6.396, -6.395]);
+    const camZoom = interpolate(progress, [0, 0.5, 1], [13.3, 13.1, 12.65]);
 
     map.jumpTo({
       center: [camLng, camLat],
       zoom: camZoom,
-      pitch: 28,
+      pitch: 32,
       bearing: -8,
     });
-  }, [allCoords, drawDurationFrames, frame, mapReady, startFrame]);
+  }, [allCoords, berangkatCoords, exactIndex, mapReady, progress, pulangCoords]);
+
+  const isBerangkat = currentStop.direction === 'berangkat';
 
   return (
     <div
@@ -260,6 +343,48 @@ export const DepokRouteMap: React.FC<{
         style={{ width: width || '100%', height: height || '100%' }}
       />
 
+      {/* HUD Kartu Halte Aktif (Pojok Kiri Atas) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 18,
+          left: 18,
+          backgroundColor: 'rgba(15, 41, 74, 0.94)',
+          color: '#FFFFFF',
+          padding: '14px 20px',
+          borderRadius: 18,
+          border: '3px solid #FACC15',
+          boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
+          minWidth: 340,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+          <span
+            style={{
+              backgroundColor: isBerangkat ? '#FACC15' : '#38BDF8',
+              color: '#0F294A',
+              fontWeight: 900,
+              fontSize: 13,
+              padding: '3px 10px',
+              borderRadius: 99,
+              textTransform: 'uppercase',
+            }}
+          >
+            {isBerangkat ? 'ARAH BERANGKAT' : 'ARAH PULANG'}
+          </span>
+          <span style={{ fontSize: 14, fontWeight: 700, color: '#CBD5E1' }}>
+            Titik {currentStop.no} / {KORIDOR_2_STOPS.length}
+          </span>
+        </div>
+        <div style={{ fontSize: 22, fontWeight: 900, lineHeight: 1.2 }}>
+          {currentStop.name}
+        </div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: '#FACC15', marginTop: 3 }}>
+          {currentStop.road}
+        </div>
+      </div>
+
+      {/* Legenda Peta (Pojok Kiri Bawah) */}
       <div
         style={{
           position: 'absolute',
@@ -267,23 +392,27 @@ export const DepokRouteMap: React.FC<{
           bottom: 18,
           backgroundColor: '#0F294A',
           color: '#FFFFFF',
-          padding: '10px 16px',
+          padding: '10px 18px',
           borderRadius: 14,
           display: 'flex',
           alignItems: 'center',
-          gap: 14,
-          fontSize: 16,
+          gap: 18,
+          fontSize: 15,
           fontWeight: 800,
           boxShadow: '0 6px 16px rgba(0,0,0,0.25)',
         }}
       >
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ width: 18, height: 5, backgroundColor: '#FACC15', borderRadius: 4 }} />
-          Jalur Koridor 2
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+          <span style={{ width: 20, height: 5, backgroundColor: '#FACC15', borderRadius: 4 }} />
+          Berangkat (28 Titik)
         </span>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+          <span style={{ width: 20, height: 5, backgroundColor: '#38BDF8', borderRadius: 4 }} />
+          Pulang (27 Titik)
+        </span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
           <span style={{ width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FACC15', border: '2px solid #FFFFFF' }} />
-          Halte Utama
+          {badgeTitle}
         </span>
       </div>
     </div>

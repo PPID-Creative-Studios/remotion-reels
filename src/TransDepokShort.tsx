@@ -1042,7 +1042,7 @@ const TITIK_PULANG = [
   'Taman Secawan 3',
   'Apotek 2',
   'Balaikota 2',
-  'ITC Depok',
+  'ITC Depok', 'Terminal Depok',
 ];
 
 const Scene5bTitikPemberhentian: React.FC = () => {
@@ -1056,7 +1056,7 @@ const Scene5bTitikPemberhentian: React.FC = () => {
 
   const scrollProgress = Math.min(1, Math.max(0, (frame - 45) / 500));
   const maxScrollPergi = 740;
-  const maxScrollPulang = 855;
+  const maxScrollPulang = 910;
 
   return (
     <AbsoluteFill
@@ -1460,5 +1460,6 @@ export const TransDepokShort: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
 
 

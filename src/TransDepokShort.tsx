@@ -1054,9 +1054,9 @@ const Scene5bTitikPemberhentian: React.FC = () => {
   const cardLeftPop = spring({ frame: frame - 15, fps, config: { damping: 15, stiffness: 120 } });
   const cardRightPop = spring({ frame: frame - 30, fps, config: { damping: 15, stiffness: 120 } });
 
-  const scrollProgress = Math.min(1, Math.max(0, (frame - 60) / 520));
-  const maxScrollPergi = 610;
-  const maxScrollPulang = 700;
+  const scrollProgress = Math.min(1, Math.max(0, (frame - 45) / 500));
+  const maxScrollPergi = 740;
+  const maxScrollPulang = 855;
 
   return (
     <AbsoluteFill
@@ -1460,4 +1460,5 @@ export const TransDepokShort: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
 

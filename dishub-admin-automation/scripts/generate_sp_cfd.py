@@ -1,13 +1,30 @@
 #!/usr/bin/env python3
 """
-Generator Otomatis SP CFD — PPID Creative Studios / Dishub Kota Depok
+Generator Otomatis SP CFD — PPID Creative Studios / Dishub Kota Depok (v2)
 Menggunakan metode Template Injection (openpyxl) agar format, warna, border,
 merge cell, lebar kolom, tinggi baris, dan margin print 100% utuh.
+
+Pembaruan v2:
+- Penamaan file output otomatis anti-nabrak (auto-increment _v2, _v3, dst.
+  + fallback timestamp jika file masih terbuka/terkunci di Microsoft Excel).
+- Sanitasi karakter ilegal pada nama file output.
+- Perbaikan newline string literal.
+
+Struktur folder yang diharapkan:
+  dishub-admin-automation/
+  ├── templates/
+  │   ├── template_sp_cfd_mei2026.xlsx
+  │   └── template_sp_cfd_desember2026.xlsx
+  ├── inputs/      -> Tempat drop file Excel absensi bulanan (.xlsx)
+  ├── outputs/     -> Hasil generate siap print (4 minggu + rekap)
+  └── scripts/
+      └── generate_sp_cfd.py
 """
 
-import os
+import re
 import sys
 import random
+from datetime import datetime
 from pathlib import Path
 from collections import defaultdict
 import pandas as pd
@@ -37,6 +54,36 @@ def detect_base_dir() -> Path:
     if (cwd / "templates").exists():
         return cwd
     return script_dir.parent
+
+
+def sanitize_filename(text: str) -> str:
+    """Membersihkan spasi dan karakter terlarang untuk nama file Windows."""
+    cleaned = re.sub(r'[\\/:*?"<>|]+', "_", text.strip())
+    cleaned = re.sub(r"\s+", "_", cleaned)
+    cleaned = re.sub(r"_+", "_", cleaned).strip("_")
+    return cleaned or "Bulan_Baru"
+
+
+def save_workbook_safe(wb, outputs_dir: Path, base_stem: str) -> Path:
+    """
+    Menyimpan file Excel tanpa menimpa file yang sudah ada atau terkunci.
+    Urutan nama: base_stem.xlsx -> base_stem_v2.xlsx -> base_stem_v3.xlsx -> ...
+    Jika tetap terkena PermissionError, gunakan fallback timestamp.
+    """
+    candidate = outputs_dir / f"{base_stem}.xlsx"
+    version = 2
+    while candidate.exists():
+        candidate = outputs_dir / f"{base_stem}_v{version}.xlsx"
+        version += 1
+
+    try:
+        wb.save(candidate)
+        return candidate
+    except PermissionError:
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        fallback = outputs_dir / f"{base_stem}_{ts}.xlsx"
+        wb.save(fallback)
+        return fallback
 
 
 def load_personnel(input_path: Path) -> pd.DataFrame:
@@ -294,6 +341,13 @@ def main():
         print("[ERROR] Pilihan file tidak valid.")
         sys.exit(1)
 
+    # 5. Nama file output kustom (opsional)
+    safe_bulan = sanitize_filename(bulan_label)
+    default_stem = f"SP_CFD_{safe_bulan}_{tpl_tag}_{mode_label}"
+    print()
+    custom_name = input(f"5. Nama file output (Enter = otomatis '{default_stem}'): ").strip()
+    base_stem = sanitize_filename(custom_name[:-5] if custom_name.lower().endswith(".xlsx") else custom_name) if custom_name else default_stem
+
     # Eksekusi Load Data & Template Injection
     df = load_personnel(input_path)
     wb = openpyxl.load_workbook(template_path)
@@ -332,10 +386,7 @@ def main():
 
     build_rekap_sheet(wb, df["Nama"].tolist(), weeks, mode_label.replace("_", " "), bulan_label)
 
-    safe_bulan = bulan_label.replace(" ", "_")
-    output_filename = f"SP_CFD_{safe_bulan}_{tpl_tag}_{mode_label}.xlsx"
-    output_path = outputs_dir / output_filename
-    wb.save(output_path)
+    output_path = save_workbook_safe(wb, outputs_dir, base_stem)
 
     print()
     print("=" * 55)

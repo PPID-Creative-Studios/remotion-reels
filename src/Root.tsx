@@ -9,6 +9,7 @@ import { SsaEnggramPreview } from './SsaEnggramPreview';
 import { DepokStreetPreview } from './DepokStreetPreview';
 import { DioramaGitaHubiPreview } from './DioramaGitaHubiPreview';
 import { TransDepokDioramaEksperimen } from './TransDepokDioramaEksperimen';
+import { BusTransDepokPly2d } from './BusTransDepokPly2d';
 
 
 export const RemotionRoot: React.FC = () => {
@@ -66,6 +67,14 @@ export const RemotionRoot: React.FC = () => {
         id="TransDepokDioramaEksperimen"
         component={TransDepokDioramaEksperimen}
         durationInFrames={2250}
+        fps={30}
+        width={1920}
+        height={1080}
+       />
+      <Composition
+        id="BusTransDepokPly2d"
+        component={BusTransDepokPly2d}
+        durationInFrames={180}
         fps={30}
         width={1920}
         height={1080}

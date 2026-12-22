@@ -112,9 +112,9 @@ export const DepokRouteMap: React.FC<{
         const map = new maplibregl.Map({
           container: containerRef.current,
           style: styleUrl,
-          center: [106.784, -6.395],
-          zoom: 12.6,
-          pitch: 32,
+          center: [106.794, -6.395],
+          zoom: 12.35,
+          pitch: 30,
           bearing: -8,
           interactive: false,
           attributionControl: false,
@@ -200,17 +200,25 @@ export const DepokRouteMap: React.FC<{
             },
           });
 
+          // Label bersih: hanya arah berangkat + anti-tumpuk (allow-overlap: false)
           map.addLayer({
             id: 'stops-label',
             type: 'symbol',
             source: 'transdepok-stops',
-            filter: ['==', ['get', 'isMajor'], true],
+            filter: [
+              'all',
+              ['==', ['get', 'isMajor'], true],
+              ['==', ['get', 'direction'], 'berangkat'],
+            ],
             layout: {
               'text-field': ['get', 'name'],
-              'text-size': 15,
-              'text-offset': [0, -1.35],
+              'text-size': 14.5,
+              'text-offset': [0, -1.3],
               'text-anchor': 'bottom',
               'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
+              'text-allow-overlap': false,
+              'text-ignore-placement': false,
+              'symbol-avoid-edges': true,
             },
             paint: {
               'text-color': darkMode ? '#FFFFFF' : '#0F294A',
@@ -311,14 +319,15 @@ export const DepokRouteMap: React.FC<{
       });
     }
 
-    const camLng = interpolate(progress, [0, 0.45, 0.8, 1], [106.815, 106.752, 106.788, 106.784]);
+    // Kamera digeser sedikit ke timur (+0.01) & zoom diturunkan ke 12.35 agar tepi kanan tidak kepotong
+    const camLng = interpolate(progress, [0, 0.45, 0.8, 1], [106.818, 106.764, 106.798, 106.794]);
     const camLat = interpolate(progress, [0, 0.45, 0.8, 1], [-6.394, -6.396, -6.396, -6.395]);
-    const camZoom = interpolate(progress, [0, 0.5, 1], [13.3, 13.1, 12.65]);
+    const camZoom = interpolate(progress, [0, 0.5, 1], [13.0, 12.8, 12.35]);
 
     map.jumpTo({
       center: [camLng, camLat],
       zoom: camZoom,
-      pitch: 32,
+      pitch: 30,
       bearing: -8,
     });
   }, [allCoords, berangkatCoords, exactIndex, mapReady, progress, pulangCoords]);
@@ -343,7 +352,7 @@ export const DepokRouteMap: React.FC<{
         style={{ width: width || '100%', height: height || '100%' }}
       />
 
-      {/* HUD Kartu Halte Aktif (Pojok Kiri Atas) */}
+      {/* HUD Kartu Halte Aktif + Patokan Nyata (Pojok Kiri Atas) */}
       <div
         style={{
           position: 'absolute',
@@ -355,7 +364,8 @@ export const DepokRouteMap: React.FC<{
           borderRadius: 18,
           border: '3px solid #FACC15',
           boxShadow: '0 8px 20px rgba(0,0,0,0.3)',
-          minWidth: 340,
+          minWidth: 360,
+          maxWidth: 460,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
@@ -382,6 +392,21 @@ export const DepokRouteMap: React.FC<{
         <div style={{ fontSize: 14, fontWeight: 600, color: '#FACC15', marginTop: 3 }}>
           {currentStop.road}
         </div>
+        {currentStop.landmark && (
+          <div
+            style={{
+              fontSize: 13,
+              fontWeight: 500,
+              color: '#E2E8F0',
+              marginTop: 6,
+              paddingTop: 6,
+              borderTop: '1px solid rgba(255,255,255,0.2)',
+              lineHeight: 1.35,
+            }}
+          >
+            📍 Patokan: {currentStop.landmark}
+          </div>
+        )}
       </div>
 
       {/* Legenda Peta (Pojok Kiri Bawah) */}

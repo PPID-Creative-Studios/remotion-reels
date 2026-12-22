@@ -22,6 +22,7 @@ import {
   Star,
   User,
 } from 'lucide-react';
+import { PopularDestinationsCard } from './components/PopularDestinationsCard';
 
 const PALETTE = {
   bg: '#F8FAFC',
@@ -184,7 +185,8 @@ const HeaderBadge: React.FC<{ label: string }> = ({ label }) => (
 
 const Scene1TarifBaru: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   const titlePop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
   const cardUmum = spring({ frame: frame - 135, fps, config: { damping: 14, stiffness: 130 } });
@@ -194,7 +196,7 @@ const Scene1TarifBaru: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
+        padding: isLandscape ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -202,16 +204,6 @@ const Scene1TarifBaru: React.FC = () => {
         fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
       }}
     >
-      <div
-        style={{
-          fontSize: 19,
-          fontWeight: 600,
-          color: '#475569',
-          marginBottom: 8,
-        }}
-      >
-        Berdasarkan PMK No. 79 Tahun 2026 &amp; PM No. 44 Tahun 2023
-      </div>
       <div style={{ transform: `translateY(${(1 - titlePop) * 30}px)`, opacity: titlePop, zIndex: 20 }}>
         <HeaderBadge label="DISHUB KOTA DEPOK • INFO TARIF" />
         <h1
@@ -355,7 +347,8 @@ const Scene1TarifBaru: React.FC = () => {
 
 const Scene2PenerimaManfaat: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   const titlePop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
   const kategoriList = [
@@ -368,7 +361,7 @@ const Scene2PenerimaManfaat: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
+        padding: isLandscape ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -482,7 +475,7 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
+        padding: isLandscape ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -732,7 +725,8 @@ const Scene3LinkBarcodeDokumen: React.FC = () => {
 
 const Scene4SyaratKategori: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   const blok = [
     {
@@ -765,7 +759,7 @@ const Scene4SyaratKategori: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
+        padding: isLandscape ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -776,7 +770,7 @@ const Scene4SyaratKategori: React.FC = () => {
       <div style={{ zIndex: 20 }}>
         <HeaderBadge label="SYARAT KHUSUS PER KATEGORI" />
         <h2 style={{ fontSize: 56, fontWeight: 900, color: PALETTE.navy, marginTop: 20 }}>
-          Cek Syarat Tambahahannya:
+          Cek Syarat Tambahannya:
         </h2>
       </div>
 
@@ -823,7 +817,8 @@ const Scene4SyaratKategori: React.FC = () => {
 
 const Scene5CaraDaftarDanCS: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const isLandscape = width > height;
 
   const step1 = spring({ frame: frame - 5, fps, config: { damping: 15 } });
   const step2 = spring({ frame: frame - 190, fps, config: { damping: 15 } });
@@ -833,7 +828,7 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
+        padding: isLandscape ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-start',
@@ -982,442 +977,27 @@ const Scene5CaraDaftarDanCS: React.FC = () => {
       </div>
 
       <BackgroundTransDepok />
-      <KarakterGitaCenter ukuran={450} bawah={-30} />
+      <KarakterGitaCenter karakter="duet" ukuran={450} bawah={-30} />
     </AbsoluteFill>
   );
 };
 
-const TITIK_PERGI = [
-  'Terminal Depok',
-  'Kembang Lio',
-  'SD Anyelir',
-  'Komplek SDN Depok Jaya',
-  'Jalan Dukuh',
-  'Taman Secawan 1',
-  'Sekolah Setia Negara',
-  'Rs Bakti Yudha',
-  'Cakrabuana 1',
-  'Simpang Kodim 1',
-  'Halte DTC',
-  'Samudera Jaya',
-  'Tol Sawangan 1',
-  'Simpang Parung Bingung 1',
-  'Pemuda 1 (Villa Casablanca)',
-  'Terminal Sawangan',
-  'Yapan',
-  'Rivaria Puskesmas Sawangan 1',
-  'SDN Sawangan 1',
-  'RSUD KISA Sawangan',
-  'Simpang Pengasinan 1',
-  'Alun Alun 1',
-  'BSSN 1',
-  'Simpang MCD Bojongsari 1',
-  'Hypermart',
-  'Kecamatan Bojongsari 1',
-  'Kampus UIN Bojongsari 1',
-  'Halte Gardens',
-];
-
-const TITIK_PULANG = [
-  'Kampus UIN Bojongsari 2',
-  'Kecamatan Bojongsari 2',
-  'Halte SDN Bojongsari',
-  'Shila at Sawangan',
-  'Simpang MCD Bojongsari 2',
-  'BSSN 2',
-  'Alun Alun 2',
-  'Simpang Pengasinan 2',
-  'RSUD KISA / Kecamatan Sawangan',
-  'SDN Sawangan 2',
-  'Rivaria Puskesmas Sawangan 2',
-  'Enggram 1',
-  'Enggram 2',
-  'Pemuda',
-  'Pemuda 2 (Villa Casablanca)',
-  'Simpang Parung Bingung 2',
-  'Tol Sawangan 2',
-  'Samudera Jaya 2',
-  'DTC',
-  'Simpang Kodim 2',
-  'Cakrabuana 2',
-  'Simpang Tanah Baru',
-  'Taman Secawan 2',
-  'Apotik',
-  'Balai Kota',
-  'ITC',
-  'Terminal Depok',
-];
-
-const Scene5bTitikPemberhentian: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-  const isLandscape = width > height;
-
-  const titlePop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
-  const cardLeftPop = spring({ frame: frame - 15, fps, config: { damping: 15, stiffness: 120 } });
-  const cardRightPop = spring({ frame: frame - 30, fps, config: { damping: 15, stiffness: 120 } });
-
-  const scrollProgress = Math.min(1, Math.max(0, (frame - 45) / 500));
-  const maxScrollPergi = 890;
-  const maxScrollPulang = 850;
-
+const Scene6TujuanPopuler: React.FC = () => {
   return (
     <AbsoluteFill
       style={{
         backgroundColor: PALETTE.bg,
-        padding: isLandscape ? '44px 42% 44px 56px' : '85px 44px 510px 44px',
+        padding: '44px 56px',
         display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-start',
-        gap: 20,
-        fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
-      }}
-    >
-      <div style={{ transform: `translateY(${(1 - titlePop) * 26}px)`, opacity: titlePop, zIndex: 20 }}>
-        <HeaderBadge label="RUTE & TITIK PEMBERHENTIAN KORIDOR 2" />
-        <h2
-          style={{
-            fontSize: 48,
-            lineHeight: 1.15,
-            fontWeight: 900,
-            color: PALETTE.navy,
-            marginTop: 16,
-            marginBottom: 6,
-          }}
-        >
-          Terminal Depok <Stabilo delay={15}>⇄</Stabilo> Halte Gardens
-        </h2>
-        <p style={{ fontSize: 24, color: PALETTE.slate, fontWeight: 700, margin: 0 }}>
-          Naik &amp; turun resmi hanya di titik pemberhentian berikut:
-        </p>
-      </div>
-
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: isLandscape ? '1fr 1fr' : '1fr',
-          gap: 20,
-          width: '100%',
-          flex: 1,
-          minHeight: 0,
-          zIndex: 20,
-        }}
-      >
-        <div
-          style={{
-            opacity: cardLeftPop,
-            transform: `translateY(${(1 - cardLeftPop) * 24}px)`,
-            backgroundColor: PALETTE.white,
-            borderRadius: 24,
-            border: `4px solid ${PALETTE.navy}`,
-            boxShadow: '0 10px 0 #0F294A',
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: PALETTE.navy,
-              color: PALETTE.white,
-              padding: '14px 20px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexShrink: 0,
-            }}
-          >
-            <span style={{ fontSize: 24, fontWeight: 900 }}>🚌 ARAH BERANGKAT</span>
-            <span
-              style={{
-                backgroundColor: PALETTE.yellow,
-                color: PALETTE.navy,
-                padding: '4px 12px',
-                borderRadius: 999,
-                fontSize: 18,
-                fontWeight: 900,
-              }}
-            >
-              {TITIK_PERGI.length} TITIK
-            </span>
-          </div>
-
-          <div style={{ padding: '14px 18px', overflow: 'hidden', position: 'relative', flex: 1 }}>
-            <div
-              style={{
-                transform: `translateY(${-scrollProgress * maxScrollPergi}px)`,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8,
-              }}
-            >
-              {TITIK_PERGI.map((titik, idx) => {
-                const isEndpoint = idx === 0 || idx === TITIK_PERGI.length - 1;
-                return (
-                  <div
-                    key={`pergi-${idx}`}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      backgroundColor: isEndpoint ? '#FEF9C3' : '#F8FAFC',
-                      border: `2px solid ${isEndpoint ? PALETTE.navy : PALETTE.border}`,
-                      borderRadius: 12,
-                      padding: '8px 12px',
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: 28,
-                        height: 28,
-                        borderRadius: '50%',
-                        backgroundColor: isEndpoint ? PALETTE.navy : PALETTE.blue,
-                        color: isEndpoint ? PALETTE.yellow : PALETTE.white,
-                        fontSize: 15,
-                        fontWeight: 900,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      {idx + 1}
-                    </span>
-                    <span style={{ fontSize: 20, fontWeight: 800, color: PALETTE.navy, lineHeight: 1.2 }}>
-                      {titik}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            opacity: cardRightPop,
-            transform: `translateY(${(1 - cardRightPop) * 24}px)`,
-            backgroundColor: PALETTE.white,
-            borderRadius: 24,
-            border: `4px solid ${PALETTE.navy}`,
-            boxShadow: '0 10px 0 #0F294A',
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-          }}
-        >
-          <div
-            style={{
-              backgroundColor: PALETTE.blue,
-              color: PALETTE.white,
-              padding: '14px 20px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexShrink: 0,
-            }}
-          >
-            <span style={{ fontSize: 24, fontWeight: 900 }}>🚌 ARAH PULANG</span>
-            <span
-              style={{
-                backgroundColor: PALETTE.yellow,
-                color: PALETTE.navy,
-                padding: '4px 12px',
-                borderRadius: 999,
-                fontSize: 18,
-                fontWeight: 900,
-              }}
-            >
-              {TITIK_PULANG.length} TITIK
-            </span>
-          </div>
-
-          <div style={{ padding: '14px 18px', overflow: 'hidden', position: 'relative', flex: 1 }}>
-            <div
-              style={{
-                transform: `translateY(${-scrollProgress * maxScrollPulang}px)`,
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 8,
-              }}
-            >
-              {TITIK_PULANG.map((titik, idx) => {
-                const isEndpoint = idx === 0 || idx === TITIK_PULANG.length - 1;
-                return (
-                  <div
-                    key={`pulang-${idx}`}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 10,
-                      backgroundColor: isEndpoint ? '#FEF9C3' : '#F8FAFC',
-                      border: `2px solid ${isEndpoint ? PALETTE.navy : PALETTE.border}`,
-                      borderRadius: 12,
-                      padding: '8px 12px',
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: 28,
-                        height: 28,
-                        borderRadius: '50%',
-                        backgroundColor: isEndpoint ? PALETTE.navy : PALETTE.sky,
-                        color: isEndpoint ? PALETTE.yellow : PALETTE.white,
-                        fontSize: 15,
-                        fontWeight: 900,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      {idx + 1}
-                    </span>
-                    <span style={{ fontSize: 20, fontWeight: 800, color: PALETTE.navy, lineHeight: 1.2 }}>
-                      {titik}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <BackgroundTransDepok />
-      <KarakterGitaCenter karakter="gita" ukuran={450} bawah={-30} />
-    </AbsoluteFill>
-  );
-};
-
-const Scene6Closing: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const pop = spring({ frame, fps, config: { damping: 12, stiffness: 110 } });
-  const qrPulse = 1 + Math.sin(frame * 0.14) * 0.03;
-
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: PALETTE.navy,
-        padding: typeof window !== 'undefined' && window.innerWidth > window.innerHeight ? '48px 44% 48px 60px' : '85px 44px 510px 44px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'flex-start',
         alignItems: 'center',
-        textAlign: 'center',
-        fontFamily: 'system-ui, -apple-system, Segoe UI, sans-serif',
+        justifyContent: 'center',
+        position: 'relative',
       }}
     >
-      <div
-        style={{
-          width: '100%',
-          transform: `scale(${0.92 + 0.08 * pop})`,
-          opacity: pop,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          zIndex: 20,
-        }}
-      >
-        <div
-          style={{
-            display: 'inline-block',
-            backgroundColor: PALETTE.yellow,
-            color: PALETTE.navy,
-            padding: '14px 36px',
-            borderRadius: 999,
-            fontSize: 29,
-            fontWeight: 900,
-            marginBottom: 24,
-          }}
-        >
-          MULAI 17 DESEMBER 2026 • TARIF KHUSUS RP 2.000
-        </div>
-
-        <h1
-          style={{
-            fontSize: 64,
-            lineHeight: 1.15,
-            fontWeight: 900,
-            color: '#FFFFFF',
-            marginBottom: 30,
-          }}
-        >
-          Daftar Sekarang &<br />
-          <span style={{ color: PALETTE.yellow }}>Nikmati Tarif Khusus</span>
-          <br />
-          TransDepok!
-        </h1>
-
-        <div
-          style={{
-            width: '100%',
-            backgroundColor: PALETTE.white,
-            color: PALETTE.navy,
-            padding: '28px 32px',
-            borderRadius: 28,
-            boxShadow: '0 14px 34px rgba(0,0,0,0.35)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 24,
-          }}
-        >
-          <div style={{ textAlign: 'left', flex: 1 }}>
-            <div style={{ fontSize: 24, fontWeight: 900, color: PALETTE.blue, marginBottom: 8 }}>
-              PENDAFTARAN LEBIH MUDAH:
-            </div>
-            <div style={{ fontSize: 40, fontWeight: 900, color: PALETTE.navy, lineHeight: 1.15 }}>
-              🌐 daftar.karcisku.id
-            </div>
-            <div style={{ fontSize: 22, fontWeight: 700, color: PALETTE.slate, marginTop: 12 }}>
-              Dinas Perhubungan Kota Depok
-            </div>
-          </div>
-
-          <div
-            style={{
-              width: 245,
-              flexShrink: 0,
-              backgroundColor: PALETTE.yellow,
-              border: `4px solid ${PALETTE.navy}`,
-              borderRadius: 22,
-              padding: '10px',
-              transform: `scale(${qrPulse})`,
-              textAlign: 'center',
-            }}
-          >
-            <div
-              style={{
-                width: '100%',
-                height: 218,
-                backgroundColor: PALETTE.white,
-                borderRadius: 14,
-                overflow: 'hidden',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Img
-                src={staticFile('QrCodeFinal.png')}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  translate: '3px 3px',
-                }}
-              />
-            </div>
-            <div style={{ fontSize: 21, fontWeight: 900, color: PALETTE.navy, marginTop: 6 }}>
-              SCAN DI SINI YA!
-            </div>
-          </div>
-        </div>
+      <BackgroundTransDepok />
+      <div style={{ width: '100%', height: '100%', zIndex: 20 }}>
+        <PopularDestinationsCard startFrame={0} />
       </div>
-
-      <KarakterGitaCenter karakter="duet" ukuran={460} bawah={-30} />
     </AbsoluteFill>
   );
 };
@@ -1425,45 +1005,37 @@ const Scene6Closing: React.FC = () => {
 export const TransDepokShortResmi: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: PALETTE.bg }}>
-      <Sequence durationInFrames={595}>
+      
+      <Sequence from={0} durationInFrames={300}>
         <Audio src={staticFile('vo/vo_01_gita.mp3')} />
         <Scene1TarifBaru />
       </Sequence>
 
-      <Sequence from={595} durationInFrames={278}>
+      <Sequence from={300} durationInFrames={300}>
         <Audio src={staticFile('vo/vo_02_hubi.mp3')} />
         <Scene2PenerimaManfaat />
       </Sequence>
 
-      <Sequence from={873} durationInFrames={686}>
+      <Sequence from={600} durationInFrames={450}>
         <Audio src={staticFile('vo/vo_03_gita.mp3')} />
         <Scene3LinkBarcodeDokumen />
       </Sequence>
 
-      <Sequence from={1559} durationInFrames={573}>
+      <Sequence from={1050} durationInFrames={500}>
         <Audio src={staticFile('vo/vo_04_hubi.mp3')} />
         <Scene4SyaratKategori />
       </Sequence>
 
-      <Sequence from={2132} durationInFrames={549}>
+      <Sequence from={1550} durationInFrames={450}>
         <Audio src={staticFile('vo/vo_05_gita.mp3')} />
         <Scene5CaraDaftarDanCS />
       </Sequence>
 
-      <Sequence from={2681} durationInFrames={653}>
-        <Audio src={staticFile('vo/vo_koridor2_rute.mp3')} />
-        <Scene5bTitikPemberhentian />
-      </Sequence>
-
-      <Sequence from={3334} durationInFrames={238}>
-        <Audio src={staticFile('vo/vo_06_gita.mp3')} volume={0.85} />
-        <Audio src={staticFile('vo/vo_06_hubi_sync.mp3')} volume={0.85} />
-        <Scene6Closing />
+      <Sequence from={2000} durationInFrames={180}>
+        <Audio src={staticFile('vo/vo_06_gita.mp3')} />
+        <Scene6TujuanPopuler />
       </Sequence>
     </AbsoluteFill>
   );
 };
-
-
-
 
